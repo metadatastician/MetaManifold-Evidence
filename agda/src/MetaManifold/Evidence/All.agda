@@ -1,4 +1,4 @@
-{-# OPTIONS --safe --without-K #-}
+{-# OPTIONS --safe --without-K --cubical-compatible #-}
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell
 
@@ -8,3 +8,4 @@ import MetaManifold.Evidence.Counts
 import MetaManifold.Evidence.Bounds
 import MetaManifold.Evidence.CountsCertificate
 import MetaManifold.Evidence.CheckerBridge
+import MetaManifold.Evidence.TwoSided

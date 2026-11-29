@@ -18,7 +18,7 @@ and runs beside it.
 | Part | Status |
 |---|---|
 | Generic residual-evidence semantics (`Candidate`, `Case`, `Holds`) | **proved** upstream in [`residual-evidence-types`](https://github.com/hyperpolymath/residual-evidence-types) (MPL-2.0), pinned by commit |
-| Counts model (`agda/src/MetaManifold/Evidence/Counts.agda`) | **proved**, Agda `--safe --without-K`, builtins only, no postulates |
+| Counts model (`agda/src/MetaManifold/Evidence/Counts.agda`) | **proved**, Agda `--safe --without-K --cubical-compatible`, builtins only, no postulates; re-proved in Rocq and in Lean (`rocq/`, `lean/`), with no axioms in either. Every theorem is `PWG-3`: the Rocq and Lean statement comparisons await the owner's review before they count. See [PROOF-STATUS.adoc](PROOF-STATUS.adoc) |
 | Interval ends and verdict behaviour (`agda/src/MetaManifold/Evidence/Bounds.agda`) | **proved**, same flags |
 | Agreement with the generic finite checker (`agda/src/MetaManifold/Evidence/CheckerBridge.agda`) | **proved** on the whole domain the two models share (reads and noise bound 0..6). The checker only exists on −6..6 |
 | Julia verdict code (`count_verdict`, `fibre` in `julia/src/counts.jl`) | **certified on the grid** reads, noise ∈ 0..12 (169 rows): Agda proves `grid 12 ≡ expected` by `refl` against a table this code generates. Outside the grid it is **tested**, not proved. The closed forms it implements are proved for all naturals |
@@ -60,6 +60,37 @@ it by noise `d` in either direction. The evidence is `d ≤ n`.
     `y = n = 0`, and any positive bound turns it into unresolved.
 
 These hold for all natural numbers. They are not a sampled grid.
+
+### What `TwoSided.agda` proves
+
+Counts that come from placing reads on a tree are not symmetric. For a clade,
+`y` reads are placed inside it with a decided verdict; at most `nlo` of those
+are wrongly counted; at most `nhi` reads that belong to the clade were not
+counted (undecided placements plus reads wrongly excluded). **Proved** in Agda
+only so far (no Rocq or Lean leg, so `ungraded`), for all natural numbers:
+
+- The candidate latents are exactly the `x` with `y ≤ x + nlo` and
+  `x ≤ y + nhi`.
+- The verdict is `entailed` exactly when `nlo < y`, `refuted` exactly when
+  `y = nhi = 0`, and `unresolved` otherwise, and it is sound in each case.
+  Presence depends only on `nlo`; absence only on `nhi`.
+- With `nlo = nhi = n` it is the verdict of `Counts.agda` (`symmetric-agrees`).
+- **`entailed-up`.** Zooming out keeps presence, given two premises: the larger
+  clade counts at least as many reads (`y ≤ y′`, which containment gives), and
+  the same `nlo` bounds its wrongly counted reads. Containment alone is not
+  enough: `(y, nlo) = (2, 0)` is entailed, but a containing clade at `(3, 3)`
+  is unresolved.
+- **`refuted-down`.** Zooming in keeps absence, given two premises: the smaller
+  clade counts no more reads (`y ≤ y′`), and its `nhi` is no larger than the
+  outer one (`nhi ≤ nhi′`). A looser inner bound is still a valid bound, but
+  the verdict under it is not refuted: the outer clade at `(y, nhi) = (0, 0)`
+  is refuted, an inner one at `(0, 1)` is unresolved.
+
+The converse directions are false and `agda/reject/TwoSidedZoomInKeepsPresence`
+shows one failing. The module assumes `nlo` and `nhi`, and for the zoom laws it
+assumes the premises on them above. It does not show that
+any placement method meets them; a measurement on reference sequences is in
+`hyperpolymath/MetaManifold-WebUI`, `docs/cladistics/issue-303/`.
 
 ### What `CheckerBridge.agda` proves
 
@@ -119,6 +150,10 @@ overlay keyed on one is drawn on the other.
 
 `bash scripts/fetch-layer-a.sh && bash scripts/check.sh && bash scripts/mutants.sh && bash scripts/julia-mutants.sh`
 
+The Rocq and Lean recheck legs: `bash scripts/check-rocq.sh` and
+`bash scripts/check-lean.sh` (Rocq 8.18.0 and Lean 4.24.0; the scripts check
+the versions). The per-theorem ledger is [PROOF-STATUS.adoc](PROOF-STATUS.adoc).
+
 - `check.sh` type-checks the positive set and audits it for escape hatches.
   It then requires every module in `agda/reject/` to **fail** at its intended
   declaration. These are claims that must not be provable, such as "entailed
@@ -177,4 +212,11 @@ places to change.
 
 AGPL-3.0-or-later, matching MetaManifold. The generic libraries it depends on
 (`residual-evidence-types` for the proofs, `ResidualEvidenceTypes.jl` for the
-server) stay MPL-2.0. They are used, never copied.
+server) stay MPL-2.0. The Agda and Julia code uses them without copying. The
+Rocq and Lean recheck legs translate the parts of `residual-evidence-types`
+their theorems need: the vocabulary, the finite checker and the generated
+explorer table (`rocq/ResidualEvidence.v`, `rocq/ExplorerTable.v`,
+`rocq/Correspondence.v`, `lean/ResidualEvidence.lean`,
+`lean/ExplorerTable.lean`, `lean/Correspondence.lean` and their explorer
+reject controls). Those translated files carry MPL-2.0, as their source
+does.
