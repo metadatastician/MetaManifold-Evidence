@@ -147,6 +147,42 @@ jobs:
       - name: Verify the handoff patch, its notes and the Julia structure
         run: bash scripts/check-pr68-handoff.sh
 
+  rocq-receipt:
+    # PROOF-POLICY §8 PWG-1 evidence for the Rocq leg: the same files,
+    # checked by the listed checker image (standards
+    # 3-practice/proof-checker-images.json), then rocqchk. It writes a §8.5.1
+    # receipt to the log and the step summary. It does not raise any grade on
+    # its own: PWG-1 also needs listed images for Agda and Lean. The image runs as root here; GitHub container jobs skip
+    # its `opam exec` entrypoint, so the opam switch is put on PATH by hand.
+    name: Rocq receipt (listed checker image)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container:
+      image: rocq/rocq-prover:9.3.0@sha256:97a68f230e785726c3bab4ba17e1d416fdd630de4af4548eb49b08712f29af93
+      options: --user root
+    env:
+      RECEIPT_IMAGE: rocq/rocq-prover:9.3.0@sha256:97a68f230e785726c3bab4ba17e1d416fdd630de4af4548eb49b08712f29af93
+      PATH: /home/rocq/.opam/4.14.2+flambda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Trust the checkout inside the container
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: Check in the listed image and write the receipt
+        run: bash scripts/receipt-rocq.sh
+      - name: Show the receipt
+        run: |
+          set -euo pipefail
+          cat _build/receipts/rocq.receipt
+          {
+            echo '### Rocq receipt'
+            echo
+            echo '```'
+            cat _build/receipts/rocq.receipt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
   # The account ruleset "Branch-Floor" requires a status check named exactly
   # `CI/gate`. The check context is this job's `name:`, so it stays a fixed
   # string. It waits for every other job in this workflow and runs even when
@@ -158,7 +194,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions: {}
-    needs: [proofs, rocq, lean, julia, pr68-handoff]
+    needs: [proofs, rocq, rocq-receipt, lean, julia, pr68-handoff]
     if: always()
     steps:
       - name: Require every job to succeed
@@ -167,7 +203,7 @@ jobs:
         run: |
           set -euo pipefail
           summary="${GITHUB_STEP_SUMMARY:-/dev/null}"
-          jobs=(proofs rocq lean julia pr68-handoff)
+          jobs=(proofs rocq rocq-receipt lean julia pr68-handoff)
           failures=0
           {
             echo '### CI/gate'

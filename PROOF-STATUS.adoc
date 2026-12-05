@@ -24,6 +24,15 @@ link:lean/CORRESPONDENCE.adoc[lean/CORRESPONDENCE.adoc].
 <<receipts>>). A hosted run on the pull request that adds this file is the
 receipt CI keeps.
 
+|Rocq receipt in the listed image
+|*Proposed* with the CI job `rocq-receipt`. It checks the Rocq leg with
+`rocq/rocq-prover:9.3.0` at the digest listed in standards
+`3-practice/proof-checker-images.json`, then `rocqchk`, and writes a §8.5.1
+receipt. On 2026-12-05 a local run in that image closed 66 names with no
+axioms, and the inputs digest matched standards
+`scripts/proof-inputs-sha256.sh`. It raises no grade yet: PWG-1 also needs
+listed images for Agda and Lean, a decision the owner has deferred.
+
 |Full Cubical profile
 |*Proposed*, awaiting the owner's review (PROOF-POLICY §2.1). On 2026-12-05,
 every module checked under `--safe --cubical` with Agda 2.6.4.3, and all 8
