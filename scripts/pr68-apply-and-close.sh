@@ -26,6 +26,7 @@ FORK_REPO=hyperpolymath/MetaManifold-WebUI
 FORK_BRANCH=fix/66-resumable-ssh-stages
 PR=68
 PINNED_HEAD=cd6439fd7261fef7251023093bf7cbf21d30e96d   # live head, read 5 Dec
+REPLIES_HEAD=222f74b386fb07df197e6ff7a23a03f381d58e7a  # head after --reword; the replies cite it
 GATE=$ROOT/control/pre-push-upstream.sh
 SIGNER=355856132+HoTT-stuff@users.noreply.github.com
 THREADS=(PRRT_kwDORbJW48606d5b PRRT_kwDORbJW48606d5n PRRT_kwDORbJW48606lKn)
@@ -108,7 +109,9 @@ reword() {
 
 reply_and_resolve() {
   echo "== phase 3: post the three replies and resolve the three threads =="
-  # The bodies cite lines read at 5115109 (8 Nov). Check them against the head.
+  # The bodies cite lines read at REPLIES_HEAD (5 Dec). Recheck them if the head moved.
+  [[ "$head" == "$REPLIES_HEAD" ]] || \
+    die "head is $head, the replies cite $REPLIES_HEAD: recheck their line numbers"
   [[ "${REPLIES_CHECKED:-}" == 1 ]] || \
     die "check the line numbers in the replies against $head, then set REPLIES_CHECKED=1"
   QDIR=$(mktemp -d)
@@ -135,14 +138,11 @@ query {
 }
 EOF
 
-  # Verbatim from notes/pr68-ssh-recovery-review.md, "Draft replies".
+  # Drafted in notes/pr68-ssh-recovery-review.md; line numbers rechecked at 222f74b (5 Dec).
   local body1 body2 body3
-  body1='Fixed at `5115109`. A superseded journal is now reclaimed through the original host/staging root/key recorded in its own identity (`remote_session.jl:385-421`), and `reclaim=true` removes a lock-free preparation directly while a running attempt still goes through `cancel` (`:111-123`). `_sweep` keeps its worker-plus-old-exit rule; it is no longer the only path that can retire an interrupted preparation. Covered by the two reclamation regressions and by `notes/0004-pr68-ssh-recovery-coverage.patch`, which adds the two owned-master teardown cases.'
-  body2='Fixed at `5115109`. Receipt recovery replays the retained remote log before `cleanup` deletes the attempt (`remote_session.jl:322-330, 448-453`), byte-wise and idempotently, and every DADA2 stage entry point plus the phylogeny step now truncates only when no `.remote.json` journal is retained. Covered by the "keeps its remote diagnostics" and "replayed once" regressions, and by the new receipt-cleanup case.'
-  body3='Partly fixed at `5115109`, and closed by the companion patch. `replay` removes the `start`/`retry` refusal for a completed attempt whose *download* failed, but it cannot recover a file the command never wrote: replaying that attempt would report the same error on every rerun. `notes/0004-pr68-ssh-recovery-coverage.patch` makes a zero exit with missing required outputs retire the attempt (cleanup plus an archived journal), so an explicit rerun launches a fresh one; a failed cleanup keeps the journal so no attempt is left without an owner. The new regression toggles a flag so the unchanged command writes its output on the rerun and asserts a fresh launch, a new receipt and no stale attempt.'
-
-  local short=${head:0:7}
-  body1=${body1//5115109/$short}; body2=${body2//5115109/$short}; body3=${body3//5115109/$short}
+  body1='Fixed at `222f74b`. A superseded journal is now reclaimed through the original host/staging root/key recorded in its own identity, and the old master it opened is closed best effort (`remote_session.jl:414-451`). `_cancel_remote` removes an attempt directly only when its worker was never installed; any other attempt goes through `cancel` and `cleanup` under its lock (`:139-154`). `_sweep` keeps its worker-plus-old-exit rule (`:319-340`); it is no longer the only path that can retire an interrupted preparation. Covered by "a superseded preparation is reclaimed instead of stranded", "a superseded attempt is removed only once its execution lock is free" and "a superseded journal closes the old master it opened".'
+  body2='Fixed at `222f74b`. Receipt recovery replays the retained remote log before `cleanup` deletes the attempt (`remote_session.jl:342-357, 469-483`), byte-wise and idempotently, and every DADA2 stage entry point plus the phylogeny step now truncates only when no `.remote.json` journal is retained. Covered by "a finished attempt keeps its remote diagnostics in the stage log", "the retained remote log is replayed once" and "receipt recovery cleans up a retained attempt".'
+  body3='Fixed at `222f74b`. `replay` removes the `start`/`retry` refusal for a completed attempt whose *download* failed (`remote_session.jl:507-521`), but it cannot recover a file the command never wrote: replaying that attempt would report the same error on every rerun. `8573e00` makes a zero exit with missing required outputs retire the attempt (cleanup plus an archived journal), so an explicit rerun launches a fresh one; a failed cleanup keeps the journal so no attempt is left without an owner (`:547-571`). "a zero exit without a required output is retired for a fresh attempt" toggles a flag so the unchanged command writes its output on the rerun and asserts a fresh upload and a new receipt; "a refused retirement keeps the journal so the attempt keeps its owner" covers the failed cleanup.'
 
   local bodies=("$body1" "$body2" "$body3")
   for i in 0 1 2; do
