@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 # PR #68 close-out runbook — what is done, what is blocked, what you must do
 
+> **Correction, 5 Dec 2026.** This runbook was read on 9 Nov, when the PR head
+> was `5115109`. On 10 Nov the commits were re-signed, and the companion patch
+> landed as `85ea5a1`. On 1 Dec a web merge on the fork moved the head to
+> `cd6439f`. The pins, the patch phase and the "Fixed at `5115109`" replies
+> below are history. `scripts/pr68-apply-and-close.sh` now pins `cd6439f`, has
+> no patch phase, and has a `--reword` phase (R-3, R-5). A dry run on 5 Dec
+> reworded all 13 commits with the tree unchanged. The gate then refused only
+> the subject of `cd6439f`, which describes the review. The owner must give
+> that commit a subject that describes the change before `--reword` can push.
+> `--close` asks for `REPLIES_CHECKED=1`, because the reply line numbers were
+> read at `5115109`.
+
 Read on 2026-11-09. Scope: `JoshuaJewell/MetaManifold-WebUI#68`, "Make SSH
 stages recoverable after local interruptions". Companion artifacts:
 `notes/0004-pr68-ssh-recovery-coverage.patch` (the fix + regressions),
