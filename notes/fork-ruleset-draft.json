@@ -1,0 +1,22 @@
+{
+  "name": "freeze branches that feed JoshuaJewell/MetaManifold-WebUI",
+  "target": "branch",
+  "enforcement": "active",
+  "bypass_actors": [],
+  "conditions": {
+    "ref_name": {
+      "include": [
+        "refs/heads/fix/66-resumable-ssh-stages",
+        "refs/heads/codex/issue-65-descriptive-statistics",
+        "refs/heads/validation/issue-23-native-da",
+        "refs/heads/upstream/issue-22-mglm",
+        "refs/heads/feature/high-precision-diversity"
+      ],
+      "exclude": []
+    }
+  },
+  "rules": [
+    { "type": "update" },
+    { "type": "deletion" }
+  ]
+}
