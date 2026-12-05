@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Places where Agda 2.6.4.3 under --cubical warns UnsupportedIndexedMatch.
+# scripts/check-cubical.sh demands exactly this set; see agda/CUBICAL-PROFILE.adoc.
+# ret: is the pinned residual-evidence-types src/ directory.
+agda/src/MetaManifold/Evidence/Bounds.agda:113,1-118,54
+agda/src/MetaManifold/Evidence/Bounds.agda:114,1-118,54
+agda/src/MetaManifold/Evidence/Bounds.agda:123,1-128,77
+agda/src/MetaManifold/Evidence/Bounds.agda:124,1-128,77
+agda/src/MetaManifold/Evidence/Bounds.agda:133,1-36
+agda/src/MetaManifold/Evidence/Bounds.agda:140,1-143,63
+agda/src/MetaManifold/Evidence/Bounds.agda:51,3-19
+agda/src/MetaManifold/Evidence/Bounds.agda:98,3-99,38
+agda/src/MetaManifold/Evidence/CheckerBridge.agda:70,1-76,74
+agda/src/MetaManifold/Evidence/Counts.agda:191,5-192,32
+agda/src/MetaManifold/Evidence/Counts.agda:42,1-43,44
+agda/src/MetaManifold/Evidence/Counts.agda:61,1-62,42
+agda/src/MetaManifold/Evidence/Counts.agda:91,1-93,26
+agda/src/MetaManifold/Evidence/TwoSided.agda:107,3-108,40
+agda/src/MetaManifold/Evidence/TwoSided.agda:185,3-186,52
+ret:ResidualEvidence/Context.agda:46,1-49,61
+ret:ResidualEvidence/Finite/Int.agda:128,1-141,121

@@ -10,6 +10,7 @@ import CountsJuliaTable
 import CountsCertificate
 import ExplorerTable
 import Correspondence
+import TwoSided
 
 /-!
 The Lean recheck leg of the counts theorems and of the checker-explorer
@@ -173,3 +174,33 @@ outside its allow-list (which is empty).
 
 -- Correspondence.lean
 #print axioms MetaManifoldEvidence.Correspondence.«checker-matches-explorer»
+
+-- TwoSided.lean
+#print axioms MetaManifoldEvidence.TwoSided.Bounded₂
+#print axioms MetaManifoldEvidence.TwoSided.Fibre₂
+#print axioms MetaManifoldEvidence.TwoSided.noiseless₂
+#print axioms MetaManifoldEvidence.TwoSided.case₂
+#print axioms MetaManifoldEvidence.TwoSided.InInterval₂
+#print axioms MetaManifoldEvidence.TwoSided.«fibre₂⇒interval»
+#print axioms MetaManifoldEvidence.TwoSided.«interval⇒fibre₂»
+#print axioms MetaManifoldEvidence.TwoSided.decide
+#print axioms MetaManifoldEvidence.TwoSided.verdict₂
+#print axioms MetaManifoldEvidence.TwoSided.«entailed₂-sound»
+#print axioms MetaManifoldEvidence.TwoSided.«refuted₂-sound»
+#print axioms MetaManifoldEvidence.TwoSided.«unresolved-pos-sound»
+#print axioms MetaManifoldEvidence.TwoSided.«unresolved-zero-sound»
+#print axioms MetaManifoldEvidence.TwoSided.Sound₂
+#print axioms MetaManifoldEvidence.TwoSided.«sound-by»
+#print axioms MetaManifoldEvidence.TwoSided.«verdict₂-sound»
+#print axioms MetaManifoldEvidence.TwoSided.«never-inconsistent₂»
+#print axioms MetaManifoldEvidence.TwoSided.«symmetric-agrees»
+#print axioms MetaManifoldEvidence.TwoSided.«≤⇒<-true»
+#print axioms MetaManifoldEvidence.TwoSided.«<-zero»
+#print axioms MetaManifoldEvidence.TwoSided.«entailed-b»
+#print axioms MetaManifoldEvidence.TwoSided.«refuted-b»
+#print axioms MetaManifoldEvidence.TwoSided.«entailed⇒lt»
+#print axioms MetaManifoldEvidence.TwoSided.«lt⇒entailed»
+#print axioms MetaManifoldEvidence.TwoSided.«refuted⇒zero»
+#print axioms MetaManifoldEvidence.TwoSided.«zero⇒refuted»
+#print axioms MetaManifoldEvidence.TwoSided.«entailed-up»
+#print axioms MetaManifoldEvidence.TwoSided.«refuted-down»
