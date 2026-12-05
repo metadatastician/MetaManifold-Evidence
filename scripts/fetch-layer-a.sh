@@ -24,4 +24,4 @@ fetch() {
 }
 
 mkdir -p "$deps"
-fetch residual-evidence-types hyperpolymath/residual-evidence-types 559bba424f1819e4eb7c3104b418c4c5f5a1a22f
+fetch residual-evidence-types hyperpolymath/residual-evidence-types 6f94640d370f3470bfbc59f76fa233ee5e9f92b0

@@ -4,8 +4,8 @@
 /-!
 Port of the residual-evidence-types vocabulary used by the counts theorems,
 from hyperpolymath/residual-evidence-types at commit
-559bba424f1819e4eb7c3104b418c4c5f5a1a22f (the commit scripts/fetch-layer-a.sh
-pins):
+6f94640d370f3470bfbc59f76fa233ee5e9f92b0 (the commit scripts/fetch-layer-a.sh
+pins; the ported files are identical at the earlier pin 559bba42):
 
 * `ResidualEvidence.Prelude`: `_≤_` (as `Le`, notation `≤ₐ`);
 * `ResidualEvidence.Core`: `Candidate`, `Case`, `Holds`;

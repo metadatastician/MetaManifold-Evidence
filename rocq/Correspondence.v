@@ -2,7 +2,7 @@
 (* SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell *)
 
 (* Port of residual-evidence-types tests/correspondence/Correspondence.agda
-   (commit 559bba424f1819e4eb7c3104b418c4c5f5a1a22f), used here as a
+   (commit 6f94640d370f3470bfbc59f76fa233ee5e9f92b0; identical at 559bba42), used here as a
    machine check on the Rocq port of the finite checker.
 
    Agda proves  checker-matches-explorer : table ≡ expected  by refl, for the

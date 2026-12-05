@@ -189,16 +189,25 @@ pinned at `559bba424f1819e4eb7c3104b418c4c5f5a1a22f`:
 * "Lean recheck leg" (Lean 4.24.0, tarball sha256 checked);
 * "Julia tests and grid certificate".
 
-This receipt covers that commit. Later commits need their own run, and the
-pin moves when residual-evidence-types#28 merges.
+This receipt covers that commit. Later commits need their own run.
+
+=== Pin moved, 2026-12-05
+
+residual-evidence-types#28 merged as `1807536`. The pin now is its `main`
+at `6f94640d370f3470bfbc59f76fa233ee5e9f92b0`, which adds only CI and
+documentation after #28. No file under `src/` or `tests/correspondence/`
+changed between `559bba42` and `6f94640`, so every proof input and both
+explorer table ports are the same; `lean/ExplorerTable.lean` changed only
+in its generated header line. The pull request that moves the pin is the
+first hosted run at the new pin, and it is the receipt to cite.
 
 === Local run, 2026-11-09
 
 Source: this repository at the commit that adds this file. Dependency:
 `hyperpolymath/residual-evidence-types` at
 `559bba424f1819e4eb7c3104b418c4c5f5a1a22f`, the head of its PR #28, which
-adopts the same Agda profile. Once that PR merges, the pin moves to the
-merged commit and these checks are rerun.
+adopts the same Agda profile. That PR has since merged; see "Pin moved,
+2026-12-05".
 
 [cols="1,2,3",options="header"]
 |===
@@ -239,18 +248,23 @@ three legs on every pull request; its runs are the receipts to cite.
 |Leg |Tool, version, digest |Why not Guix or a container |State
 
 |Rocq
-|Ubuntu `coq=8.18.0+dfsg-1build2` from the runner's package index; the
-script asserts 8.18.0
-|No Guix manifest exists here yet, and the Agda job's Debian 13 container
-ships a different Rocq version
-|`open`
+|Container `ubuntu:24.04@sha256:168a88cc…`, Ubuntu
+`coq=8.18.0+dfsg-1build2`; the job and the script assert 8.18.0
+|No Guix manifest exists here yet. A container is used, but not the Agda
+job's Debian 13 one, which ships a different Rocq version
+|`narrowed`
 
 |Lean
-|Lean 4.24.0 release tarball, sha256 above; the script asserts the version
-and commit `797c613e…`
+|Container `debian:13-slim@sha256:d7e12182…` (the Agda job's), Lean 4.24.0
+release tarball, sha256 above; the script asserts the version and commit
+`797c613e…`
 |No Guix manifest exists here yet
-|`open`
+|`narrowed`
 |===
+
+Both legs now run in containers pinned by digest (5 Dec), so a rerun sees
+the same base image. What stays open is the apt archive: an exact package
+version that leaves the archive fails the job loudly, it never drifts.
 
 == Licences
 
