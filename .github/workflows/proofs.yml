@@ -184,6 +184,7 @@ jobs:
       - name: Check in the listed image and write the receipt
         run: bash scripts/receipt-rocq.sh
       - name: Show the receipt
+        shell: bash
         run: |
           set -euo pipefail
           cat _build/receipts/rocq.receipt
