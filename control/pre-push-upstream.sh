@@ -28,7 +28,7 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     grep -qiE 'generated (by|with) .*claude|claude\.ai/code' <<<"$msg" && say "$s names Claude Code or a session URL (R-5)"
     grep -qiE '\b(opus|sonnet|haiku|fable|mythos)\b' <<<"$msg" && say "$s names a model (SR-008)"
     # Upstream-qualified references are allowed at any length; others are checked.
-    grep -qiE '#[0-9]{3,}|(hyperpolymath|metadatastician)/[A-Za-z0-9._-]+#[0-9]+' <<<"$(sed -E 's#JoshuaJewell/MetaManifold-WebUI\#[0-9]+##gI' <<<"$msg")" && say "$s cites a fork PR number (his review of PR 69)"
+    grep -qiE '#[0-9]{3,}|(hyperpolymath|metadatastician)/[A-Za-z0-9._-]+#[0-9]+' <<<"$(sed -E 's#(^|[^A-Za-z0-9-])JoshuaJewell/MetaManifold-WebUI\#[0-9]+#\1#gI' <<<"$msg")" && say "$s cites a fork PR number (his review of PR 69)"
     grep -qiE 'review (thread|finding|comment)s?|address(es)? the (review|feedback|comments?|findings?)' <<<"$(head -1 <<<"$msg")" && say "$s subject describes the review, not the change (his review of PR 70)"
   done
 done

@@ -28,6 +28,7 @@ fresh; commit ok@x -S $'Change\n\nhttps://claude.ai/code/session_x'; refuse "ses
 fresh; commit ok@x -S "Use Sonnet for the migration";    refuse "model name without version refused"
 fresh; commit ok@x -S "See metadatastician/MetaManifold-Evidence#19"; refuse "short fork PR reference refused"
 fresh; commit ok@x -S "Follow JoshuaJewell/MetaManifold-WebUI#123"; accept "upstream-qualified reference accepted"
+fresh; commit ok@x -S "Follow NotJoshuaJewell/MetaManifold-WebUI#123"; refuse "look-alike upstream owner refused"
 fresh; commit ok@x "" $'Change\n\ngpgsig placeholder'; refuse "gpgsig in message, unsigned, refused"
 fresh; commit ok@x -S "Clean"; if echo "refs/heads/x $(git rev-parse HEAD) refs/heads/x 1111111111111111111111111111111111111111" | UPSTREAM_ALLOWED_COMMITTERS=ok@x "$hook" 2>/dev/null; then echo "FAIL: unknown remote head" >&2; exit 1; else echo "pass: unknown remote head refused"; fi
 fresh; git checkout -q -b side; commit ok@x -S side; git checkout -q -

@@ -83,6 +83,7 @@ verify() {
 reword() {
   echo "== phase 2: reword and re-sign every PR commit, then push =="
   [[ -n "${PR68_SIGNING_KEY:-}" && -f "$PR68_SIGNING_KEY" ]] || die "set PR68_SIGNING_KEY to the HoTT-stuff signing key"
+  PR68_SIGNING_KEY=$(realpath -- "$PR68_SIGNING_KEY")   # the rebase runs in the clone
   gh auth status >/dev/null 2>&1 || die "gh is not authenticated"
   local d=$WORK/pr68 old new base
   old=$(git -C "$d" rev-parse HEAD)
@@ -170,7 +171,7 @@ merge_pr() {
   gh pr checks "$PR" --repo "$BASE_REPO" >/dev/null || die "PR #68 checks are not all green"
   # The merge command must be the last command in this chain, with its exit
   # code unmasked: do not pipe, redirect, or append another shell operator.
-  gh pr merge "$PR" --repo "$BASE_REPO" --merge
+  gh pr merge "$PR" --repo "$BASE_REPO" --merge --match-head-commit "$head"
 }
 
 close() {
