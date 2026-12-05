@@ -89,7 +89,8 @@ reword() {
   old=$(git -C "$d" rev-parse HEAD)
   base=$(git -C "$d" merge-base HEAD upstream/main)
   # snip: 1 line filter on the message; the gate below is the real check.
-  local strip='grep -viE "^(co-authored-by|claude-session)[[:space:]]*:|generated (by|with) .*claude|claude\.ai/code" | sed -E "1s/ *\(#[0-9]+\)\$//"'
+  # Owner, 5 Dec, by selector: the new subject for cd6439f.
+  local strip='grep -viE "^(co-authored-by|claude-session)[[:space:]]*:|generated (by|with) .*claude|claude\.ai/code" | sed -E -e "1s/ *\(#[0-9]+\)\$//" -e "1s/^Close the remaining SSH recovery review findings with proofs\$/Propagate interrupts through SSH probes and reuse the master to cancel/"'
   git -C "$d" -c user.name=HoTT-stuff -c user.email="$SIGNER" -c gpg.format=ssh \
       -c user.signingkey="$PR68_SIGNING_KEY" -c commit.gpgsign=true \
       rebase -q --exec "git log -1 --format=%B | $strip | git commit -q --amend -S --cleanup=whitespace -F -" "$base"
