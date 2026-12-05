@@ -1,0 +1,93 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell
+= Full Cubical Agda profile (proposed)
+
+Status:: *proposed, awaiting the owner's review.* Standards PROOF-POLICY §2.1
+says that a profile other than `agda --safe --without-K --cubical-compatible`
+needs to be explicit and reviewed separately. This file and
+`scripts/check-cubical.sh` are that profile. Until the owner signs it off, a
+pass here is information, not a receipt, and no grade in `PROOF-STATUS.adoc`
+depends on it.
+
+== What it runs
+
+The unchanged sources in `agda/src` (their pragma still says
+`--cubical-compatible`) are checked with this command:
+
+[source,shell]
+----
+agda --safe --cubical --no-libraries --ignore-interfaces --double-check \
+  -i agda/src -i <residual-evidence-types>/src \
+  agda/src/MetaManifold/Evidence/All.agda
+----
+
+* The prover is Agda 2.6.4.3, the Debian `agda-bin=2.6.4.3-1+b2` package in
+  the same digest-pinned `debian:13-slim` container as the canonical job.
+* residual-evidence-types is at the commit `scripts/fetch-layer-a.sh` pins.
+* `--cubical` implies `--without-K`, and `--safe` stays on.
+* No module turns `--cubical` on in its own pragma: `scripts/check.sh` still
+  refuses that in `agda/src`. The profile adds the flag only on the command line.
+
+Then every module under `agda/reject` is checked the same way and must still
+fail at a place inside its own file.
+
+== What a pass shows
+
+* Every theorem type-checks inside Cubical Agda's theory. That theory has
+  interval paths, so univalence and function extensionality are provable
+  there. So nothing here depends on uniqueness of identity proofs or on
+  anything else that contradicts univalence. The canonical profile already
+  argues this (`--without-K`), but this run checks it against the cubical
+  type theory itself.
+* The modules can be imported by a `--cubical` development without change.
+* The expected rejections are still refused, so the extra theory does not make
+  any of them provable by the same term.
+
+== What it does not show
+
+* *17 clauses do not compute on transported values.* At each place listed in
+  `agda/cubical-warnings.txt`, Agda 2.6.4.3 warns `UnsupportedIndexedMatch`.
+  The clause matches on an indexed family (`_≤_` in this repository, which
+  needs `suc` to be injective). Cubical Agda type-checks it, but the function
+  will not reduce when its argument is a `transp` or `hcomp` term. 15 of the
+  places are in this repository: Counts 4, Bounds 8, CheckerBridge 1,
+  TwoSided 2. Two are in residual-evidence-types: `Context` and `Finite/Int`.
+  None of this affects the truth of any statement. It affects only
+  computation, for a caller that feeds in a path-transported proof.
+* The profile does not use any cubical feature. It shows the theorems are
+  *compatible* with full Cubical Agda. It does not prove anything new with
+  paths, univalence or higher inductive types.
+* It is not a recheck leg. It is not a Rocq or Lean correspondence, and it
+  does not change a PWG.
+
+== How the warning list is kept
+
+`scripts/check-cubical.sh` demands that the set of `UnsupportedIndexedMatch`
+places equals `agda/cubical-warnings.txt` exactly. Any other warning kind
+fails the profile. A new indexed match makes the profile fail until the list
+is updated in review. Removing one, for example by rewriting a clause through
+an explicit inversion lemma, also makes it fail until the list is shortened.
+So the list is a budget that can only be changed knowingly. Line numbers are
+part of each entry, so an edit that moves a clause also needs the list
+regenerated. The run's own `_build/check-logs/cubical/sites.txt` is the
+regenerated list.
+
+== Run on 2026-12-05
+
+Run in the CI container, `scripts/check-cubical.sh` printed:
+
+----
+Agda version 2.6.4.3
+PASS: every module checks under --safe --cubical
+PASS: 17 UnsupportedIndexedMatch sites, exactly those in agda/cubical-warnings.txt
+PASS: cubical profile: positive set checks, 8 expected rejections still refused
+----
+
+A run with one entry deleted from the list failed with "sites differ", so
+the comparison is not vacuous.
+
+== The owner's review
+
+To accept this profile, the owner confirms two things. The command and the
+container above are the profile. The 17 places listed are an accepted budget,
+not an open obligation. Until then, `PROOF-STATUS.adoc` records it as proposed.
