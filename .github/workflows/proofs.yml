@@ -47,6 +47,8 @@ jobs:
         run: bash scripts/check.sh
       - name: Gate self-test (every mutant must be refused)
         run: bash scripts/mutants.sh
+      - name: Full Cubical profile (proposed, agda/CUBICAL-PROFILE.adoc)
+        run: bash scripts/check-cubical.sh
 
   rocq:
     # PROOF-POLICY §2 recheck leg, re-proved by hand. Rocq comes from

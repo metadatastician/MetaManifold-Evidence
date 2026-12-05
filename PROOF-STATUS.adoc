@@ -24,6 +24,13 @@ link:lean/CORRESPONDENCE.adoc[lean/CORRESPONDENCE.adoc].
 <<receipts>>). A hosted run on the pull request that adds this file is the
 receipt CI keeps.
 
+|Full Cubical profile
+|*Proposed*, awaiting the owner's review (PROOF-POLICY §2.1). On 2026-12-05,
+every module checked under `--safe --cubical` with Agda 2.6.4.3, and all 8
+expected rejections were still refused. 17 `UnsupportedIndexedMatch` places
+were recorded as a budget in `agda/cubical-warnings.txt`. See
+`agda/CUBICAL-PROFILE.adoc`. No grade depends on it.
+
 |Rocq leg
 |`PROVEN`, re-proved; every theorem "Closed under the global context".
 §2.2 state: `RECONCILED` (owner sign-off, 2026-12-05).
