@@ -66,8 +66,9 @@ These hold for all natural numbers. They are not a sampled grid.
 Counts that come from placing reads on a tree are not symmetric. For a clade,
 `y` reads are placed inside it with a decided verdict; at most `nlo` of those
 are wrongly counted; at most `nhi` reads that belong to the clade were not
-counted (undecided placements plus reads wrongly excluded). **Proved** in Agda
-only so far (no Rocq or Lean leg, so `ungraded`), for all natural numbers:
+counted (undecided placements plus reads wrongly excluded). **Proved** in Agda,
+and re-proved in Rocq and Lean (`PWG-3`, correspondence `BRIDGE-PENDING`), for
+all natural numbers:
 
 - The candidate latents are exactly the `x` with `y ≤ x + nlo` and
   `x ≤ y + nhi`.

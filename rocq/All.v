@@ -10,7 +10,7 @@
 From MetaManifoldEvidence Require
   ResidualEvidence ExplorerTable Correspondence Counts Bounds CountsGrid
   CountsJuliaTable CountsCertificate
-  CheckerBridge.
+  CheckerBridge TwoSided.
 
 (* The Agda theorems and constructions (one row each in CORRESPONDENCE.adoc). *)
 Check @MetaManifoldEvidence.Counts.noiseless.
@@ -64,6 +64,44 @@ Print Assumptions MetaManifoldEvidence.CheckerBridge.latents_agree.
 Check @MetaManifoldEvidence.CountsCertificate.julia_agrees.
 Print Assumptions MetaManifoldEvidence.CountsCertificate.julia_agrees.
 
+(* TwoSided.agda: two-sided noise bounds and nested clades. *)
+Check @MetaManifoldEvidence.TwoSided.noiseless2.
+Print Assumptions MetaManifoldEvidence.TwoSided.noiseless2.
+Check @MetaManifoldEvidence.TwoSided.case2.
+Print Assumptions MetaManifoldEvidence.TwoSided.case2.
+Check @MetaManifoldEvidence.TwoSided.fibre2_to_interval.
+Print Assumptions MetaManifoldEvidence.TwoSided.fibre2_to_interval.
+Check @MetaManifoldEvidence.TwoSided.interval_to_fibre2.
+Print Assumptions MetaManifoldEvidence.TwoSided.interval_to_fibre2.
+Check @MetaManifoldEvidence.TwoSided.verdict2.
+Print Assumptions MetaManifoldEvidence.TwoSided.verdict2.
+Check @MetaManifoldEvidence.TwoSided.entailed2_sound.
+Print Assumptions MetaManifoldEvidence.TwoSided.entailed2_sound.
+Check @MetaManifoldEvidence.TwoSided.refuted2_sound.
+Print Assumptions MetaManifoldEvidence.TwoSided.refuted2_sound.
+Check @MetaManifoldEvidence.TwoSided.unresolved_pos_sound.
+Print Assumptions MetaManifoldEvidence.TwoSided.unresolved_pos_sound.
+Check @MetaManifoldEvidence.TwoSided.unresolved_zero_sound.
+Print Assumptions MetaManifoldEvidence.TwoSided.unresolved_zero_sound.
+Check @MetaManifoldEvidence.TwoSided.verdict2_sound.
+Print Assumptions MetaManifoldEvidence.TwoSided.verdict2_sound.
+Check @MetaManifoldEvidence.TwoSided.never_inconsistent2.
+Print Assumptions MetaManifoldEvidence.TwoSided.never_inconsistent2.
+Check @MetaManifoldEvidence.TwoSided.symmetric_agrees.
+Print Assumptions MetaManifoldEvidence.TwoSided.symmetric_agrees.
+Check @MetaManifoldEvidence.TwoSided.entailed_to_lt.
+Print Assumptions MetaManifoldEvidence.TwoSided.entailed_to_lt.
+Check @MetaManifoldEvidence.TwoSided.lt_to_entailed.
+Print Assumptions MetaManifoldEvidence.TwoSided.lt_to_entailed.
+Check @MetaManifoldEvidence.TwoSided.refuted_to_zero.
+Print Assumptions MetaManifoldEvidence.TwoSided.refuted_to_zero.
+Check @MetaManifoldEvidence.TwoSided.zero_to_refuted.
+Print Assumptions MetaManifoldEvidence.TwoSided.zero_to_refuted.
+Check @MetaManifoldEvidence.TwoSided.entailed_up.
+Print Assumptions MetaManifoldEvidence.TwoSided.entailed_up.
+Check @MetaManifoldEvidence.TwoSided.refuted_down.
+Print Assumptions MetaManifoldEvidence.TwoSided.refuted_down.
+
 (* Supporting lemmas of the port. *)
 Check @MetaManifoldEvidence.ResidualEvidence.Prelude.Le_iff.
 Print Assumptions MetaManifoldEvidence.ResidualEvidence.Prelude.Le_iff.
@@ -101,3 +139,13 @@ Check @MetaManifoldEvidence.Bounds.le_to_lo.
 Print Assumptions MetaManifoldEvidence.Bounds.le_to_lo.
 Check @MetaManifoldEvidence.CheckerBridge.upto6.
 Print Assumptions MetaManifoldEvidence.CheckerBridge.upto6.
+Check @MetaManifoldEvidence.TwoSided.sound_by.
+Print Assumptions MetaManifoldEvidence.TwoSided.sound_by.
+Check @MetaManifoldEvidence.TwoSided.le_to_ltb_true.
+Print Assumptions MetaManifoldEvidence.TwoSided.le_to_ltb_true.
+Check @MetaManifoldEvidence.TwoSided.ltb_zero.
+Print Assumptions MetaManifoldEvidence.TwoSided.ltb_zero.
+Check @MetaManifoldEvidence.TwoSided.entailed_b.
+Print Assumptions MetaManifoldEvidence.TwoSided.entailed_b.
+Check @MetaManifoldEvidence.TwoSided.refuted_b.
+Print Assumptions MetaManifoldEvidence.TwoSided.refuted_b.
