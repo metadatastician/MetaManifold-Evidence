@@ -35,7 +35,7 @@ ok()  { printf '  ok: %s\n' "$*"; }
 
 WORK=
 QDIR=
-cleanup() { [[ -n "$WORK" ]] && rm -rf "$WORK"; [[ -n "$QDIR" ]] && rm -rf "$QDIR"; }
+cleanup() { [[ -n "$WORK" ]] && rm -rf "$WORK"; [[ -n "$QDIR" ]] && rm -rf "$QDIR"; return 0; }   # an EXIT trap under set -e must not fail
 trap cleanup EXIT
 
 MODE=${1:---verify}
