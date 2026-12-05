@@ -18,7 +18,7 @@ and runs beside it.
 | Part | Status |
 |---|---|
 | Generic residual-evidence semantics (`Candidate`, `Case`, `Holds`) | **proved** upstream in [`residual-evidence-types`](https://github.com/hyperpolymath/residual-evidence-types) (MPL-2.0), pinned by commit |
-| Counts model (`agda/src/MetaManifold/Evidence/Counts.agda`) | **proved**, Agda `--safe --without-K --cubical-compatible`, builtins only, no postulates; re-proved in Rocq and in Lean (`rocq/`, `lean/`), with no axioms in either. Every theorem is `PWG-3`: the Rocq and Lean statement comparisons await the owner's review before they count. See [PROOF-STATUS.adoc](PROOF-STATUS.adoc) |
+| Counts model (`agda/src/MetaManifold/Evidence/Counts.agda`) | **proved**, Agda `--safe --without-K --cubical-compatible`, builtins only, no postulates; re-proved in Rocq and in Lean (`rocq/`, `lean/`), with no axioms in either. Every theorem is `PWG-2ii`: the owner signed off both statement comparisons on 2026-12-05. See [PROOF-STATUS.adoc](PROOF-STATUS.adoc) |
 | Interval ends and verdict behaviour (`agda/src/MetaManifold/Evidence/Bounds.agda`) | **proved**, same flags |
 | Agreement with the generic finite checker (`agda/src/MetaManifold/Evidence/CheckerBridge.agda`) | **proved** on the whole domain the two models share (reads and noise bound 0..6). The checker only exists on −6..6 |
 | Julia verdict code (`count_verdict`, `fibre` in `julia/src/counts.jl`) | **certified on the grid** reads, noise ∈ 0..12 (169 rows): Agda proves `grid 12 ≡ expected` by `refl` against a table this code generates. Outside the grid it is **tested**, not proved. The closed forms it implements are proved for all naturals |
@@ -67,7 +67,7 @@ Counts that come from placing reads on a tree are not symmetric. For a clade,
 `y` reads are placed inside it with a decided verdict; at most `nlo` of those
 are wrongly counted; at most `nhi` reads that belong to the clade were not
 counted (undecided placements plus reads wrongly excluded). **Proved** in Agda,
-and re-proved in Rocq and Lean (`PWG-3`, correspondence `BRIDGE-PENDING`), for
+and re-proved in Rocq and Lean (`PWG-2ii`, correspondence `RECONCILED` by the owner), for
 all natural numbers:
 
 - The candidate latents are exactly the `x` with `y ≤ x + nlo` and

@@ -26,27 +26,33 @@ receipt CI keeps.
 
 |Rocq leg
 |`PROVEN`, re-proved; every theorem "Closed under the global context".
-§2.2 state: `COQ-CHECKED`, `BRIDGE-PENDING`.
+§2.2 state: `RECONCILED` (owner sign-off, 2026-12-05).
 
 |Lean leg
 |`PROVEN`, re-proved with core `Init` only; every theorem "does not depend
-on any axioms". §2.2 state: `LEAN-CHECKED`, `BRIDGE-PENDING`.
+on any axioms". §2.2 state: `RECONCILED` (owner sign-off, 2026-12-05).
 
 |Proof Witness Grade
-|`PWG-3` for all 39 theorems: the 22 of Counts, Bounds, CheckerBridge and
+|`PWG-2ii` for all 39 theorems: the 22 of Counts, Bounds, CheckerBridge and
 CountsCertificate, and the 17 of TwoSided, whose Rocq and Lean legs were
-re-proved on 2026-12-05. Census: 39 of 39 theorems at `PWG-3`; 0 at `PWG-2i`,
-0 at `PWG-2ii`, 0 at `PWG-1`, 0 `ungraded`. No theorem rests on an axiom in
+re-proved on 2026-12-05. Census: 39 of 39 theorems at `PWG-2ii`; 0 at
+`PWG-3`, 0 at `PWG-2i`, 0 at `PWG-1`, 0 `ungraded`. No theorem rests on an axiom in
 any prover.
 
-|Why not `PWG-2ii`
+|Owner sign-off
 |A leg counts towards a grade only when its §2.2 state is `RECONCILED`. The
 statement comparisons in the two correspondence files were drafted by agents
-and checked by a second agent. Under estate doctrine, a judgement that two
-statements are equivalent is provisional until the owner reviews it. When
-the owner signs off a correspondence file, its leg moves to `RECONCILED` and
-the grade rises to `PWG-2i`, or `PWG-2ii` when both are signed off. Until
-then the Rocq and Lean legs are owed, as §8.4 says.
+and checked by a second agent; under estate doctrine that judgement was
+provisional until the owner reviewed it. On 2026-12-05 the owner read all 39
+statements side by side (Agda, Rocq, Lean), on a review sheet built from the
+correspondence files at commit `fa2052e`, and signed off both legs by
+selector. Both legs are now `RECONCILED`, so the grade is `PWG-2ii`.
+
+|Why not `PWG-1`
+|`PWG-1` also needs a current receipt for every witness, each from a
+digest-pinned image listed in standards
+`3-practice/proof-checker-images.json`. Only Rocq has a listed image. Whether
+the estate builds Agda and Lean images is deferred by the owner (2026-12-05).
 |===
 
 == Theorems
@@ -99,11 +105,11 @@ correspondence files map every name.
 |===
 
 The census counts each named theorem once: 39 names, some rows grouped. All
-39 are at `PWG-3`. The 17 TwoSided names were re-proved in `rocq/TwoSided.v`
+39 are at `PWG-2ii`. The 17 TwoSided names were re-proved in `rocq/TwoSided.v`
 and `lean/TwoSided.lean` on 2026-12-05 (Rocq 8.18.0: every name closed under
 the global context; Lean 4.24.0: every declaration free of axioms), with three
 expected rejections in each leg mirroring `agda/reject/TwoSided*.agda`. Their
-§2.2 state is `BRIDGE-PENDING`, like the rest. Their Agda leg was checked
+§2.2 state is `RECONCILED`, like the rest (owner sign-off, 2026-12-05). Their Agda leg was checked
 locally with Agda 2.6.3 on 2026-11-17, and a hosted run at the pinned 2.6.4.3
 is the receipt CI keeps. TwoSided assumes the bounds `nlo` and `nhi`: it does not show
 that any placement method meets them.
@@ -163,8 +169,8 @@ were partly by kernel and partly by reading:
 
 Only two stale sentences in the correspondence files were found, and both
 are now corrected. This review is an agent's, so it informs the owner's
-decision and does not replace it. The legs stay `BRIDGE-PENDING` until
-the owner records `RECONCILED`.
+decision and does not replace it. The owner recorded `RECONCILED` for both
+legs on 2026-12-05.
 
 == The finite checker port
 

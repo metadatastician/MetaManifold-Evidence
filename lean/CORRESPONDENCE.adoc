@@ -63,9 +63,8 @@ toc::[]
   `sorry`, `native_decide`, `implemented_by` or `extern`. No independent
   re-check of the `.olean` files (for example by `lean4checker`) was run.
 | §2.2 correspondence state
-| `LEAN-CHECKED`, with the statement correspondence justified by reading, row by
-  row, below. Not claimed: `RECONCILED` (that needs the Rocq leg and a review of
-  this correspondence by someone other than its author).
+| *`RECONCILED`*. The statement correspondence is justified by reading, row by
+  row, below, and the owner signed off this comparison on 2026-12-05, by selector in the coordinating session, after reading all 39 statements side by side (Agda, Rocq, Lean) on a review sheet built from this file at commit `fa2052e`.
 | Elaborator options
 | `lean/Correspondence.lean` (and its reject control) raise `maxRecDepth` to 2000
   and `maxHeartbeats` to 1000000 for the one `rfl` declaration: the elaborator's
@@ -394,8 +393,8 @@ Each is transcribed clause for clause; differences are listed.
 Source of truth: `agda/src/MetaManifold/Evidence/TwoSided.agda` at commit
 `b535126` (sha256 `94574c1150ec8989d2334a9c059ffa3c739eabe5e0e0999c8d00768e9e6bf156`), unchanged at `b2fe221`. Route: *`re-proved`*
 for every row, by hand, reusing the order lemmas of Counts. Correspondence state
-(§2.2): drafted by an LLM agent, so *`BRIDGE-PENDING`* until the owner reviews
-this table. No PWG is claimed for these rows.
+(§2.2): drafted by an LLM agent, then signed off by the owner on 2026-12-05,
+so *`RECONCILED`*, like the rows above.
 
 Lean file: `lean/TwoSided.lean`, names relative to
 `MetaManifoldEvidence.TwoSided`. Run: `scripts/check-lean.sh`, 2026-12-05,

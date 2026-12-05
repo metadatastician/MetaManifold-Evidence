@@ -67,10 +67,10 @@ cross-checks below rest on Agda theorems that were observed to hold at these
 revisions. That run is recorded in `PROOF-STATUS.adoc`.
 
 |Correspondence state (§2.2)
-|`COQ-CHECKED`. The statement comparison below was drafted by an LLM agent.
+|*`RECONCILED`*. The statement comparison below was drafted by an LLM agent.
 Under the estate doctrine, equivalence judgements are provisional until
-supervised. So this leg is *`BRIDGE-PENDING`* until the owner reviews this
-comparison. It is not claimed as `RECONCILED`, and no PWG is claimed.
+supervised: the owner signed off this comparison on 2026-12-05, by selector in the coordinating session, after reading all 39 statements side by side (Agda, Rocq, Lean) on a review sheet built from this file at commit `fa2052e`. With the Lean leg also signed off, the theorems are
+at `PWG-2ii` (see `PROOF-STATUS.adoc`).
 |===
 
 == Conventions that apply to every row
@@ -398,8 +398,8 @@ checker's `Evidence`, `InRange`, `FiniteCandidate` and `FiniteCase`,
 Source of truth: `agda/src/MetaManifold/Evidence/TwoSided.agda` at commit
 `b535126` (sha256 `94574c1150ec8989d2334a9c059ffa3c739eabe5e0e0999c8d00768e9e6bf156`), unchanged at `b2fe221`. Route: *`re-proved`*
 for every row, by hand, reusing the order lemmas of Counts. Correspondence state
-(§2.2): drafted by an LLM agent, so *`BRIDGE-PENDING`* until the owner reviews
-this table. No PWG is claimed for these rows.
+(§2.2): drafted by an LLM agent, then signed off by the owner on 2026-12-05,
+so *`RECONCILED`*, like the rows above.
 
 Rocq file: `rocq/TwoSided.v`. Run: `scripts/check-rocq.sh`, 2026-12-05, Rocq
 8.18.0. Every row and the five supporting lemmas below are *Closed under the
@@ -546,8 +546,9 @@ that its own `Print Assumptions` parser refuses that theorem.
 
 == Residual assumptions of this leg
 
-. The statement comparison is by reading (C1–C11, tables above). It has not
-been supervised yet, so the state is `BRIDGE-PENDING`, not `RECONCILED`.
+. The statement comparison is by reading (C1–C11, tables above). The owner
+supervised it on 2026-12-05 by reading the statements side by side, not by a
+mechanised bridge: the route stays `re-proved`.
 . `naturals`, `span`, `min`, `grid`, `cells` and `upto` are ported by reading
 only. The other definitions the statements depend on are matched
 mechanically, but only as agreement on the tables the Agda side is proved
