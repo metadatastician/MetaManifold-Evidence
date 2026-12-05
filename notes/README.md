@@ -6,8 +6,6 @@
 | `pr70-aldex2-rebuild-description.md` | draft PR body for the ALDEx2-only rebuild of upstream PR 70, staged on `MetaManifold-WebUI` branch `marina/trusting-hopper-sz1eiz` (2026-11-13); kept here because upstream ignores `docs/proposals/`. Not posted |
 | `pr70-after-registration.md` | the steps that add `Manifest.toml` to the rebuild once CompositionalDA 0.1.0 is in General (General PR 175952) |
 | `pr70-sign.md` | the owner-only last step: re-sign the PR 70 commits with his own SSH signing key, check, force-push and confirm Verified on GitHub. Run only after the after-registration steps are pushed |
-| `fork-ruleset-draft.json` | draft ruleset for `hyperpolymath/metamanifold-webui` that freezes the 5 branches feeding upstream PRs 68-72 (2026-12-05). Not applied; the owner applies it |
-| `fork-ruleset-steps.md` | why the ruleset exists, the 1 command or the clicks to apply it, and how to disable it for an approved push |
 | `upstream-audit-2026-11-21.md` | audit of upstream PRs 68 to 72 and issues 22, 23, 65, 66 and 73 against each of Joshua's review requests and his CONTRIBUTING (2026-11-21). A record of findings, not a record of fixes |
 | `pr70-thread-summary-2026-11-21.md` | whole-thread summary of the issue 23 / PR 70 session at 2026-11-21: owner rulings, what is done, drafted or only handed over, status, and the ordered steps still to come |
 | `pr70-audit-answer-2026-11-21.md` | that session's answer to the 2026-11-21 audit of upstream PRs 68-72: what it did and did not do on Joshua's repository, finding by finding, and the pattern that caused the misses |

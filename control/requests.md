@@ -21,7 +21,7 @@ a fork PR number in the subject, and the committer `GitHub <noreply@github.com>`
 does not run the gate.
 Owner, 5 Dec, by selector: a worker made these 2 merges without the owner's yes.
 That breaks rule 7 of `worker-brief.md`. The fix is a ruleset on the fork
-(draft: `notes/fork-ruleset-draft.json`).
+(`control/fork-ruleset.json`, ruling R-9).
 
 ## PR 68 (his comment of 12 Nov)
 

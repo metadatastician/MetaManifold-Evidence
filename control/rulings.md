@@ -14,3 +14,5 @@ session may add a row with the state `proposed` or `OPEN`.
 | R-6 | 21 Nov | Convert PRs 71 and 72 to drafts. Close issue 73. | ruled, not done | selector, audit session |
 | R-7 | 19 Nov | No session pushes to `validation/issue-23-native-da` except under R-1. | ruled | SR-012 |
 | R-8 | 27 Nov | Merge at waypoints, with signing as relevant, in this Evidence repository. | ruled | owner, audit session |
+| R-9 | 5 Dec | The fork ruleset is part of these controls: "bring that fork-ruleset draft into the system so it is incorporated here". It lives at `control/fork-ruleset.json`, with steps in `control/fork-ruleset.md`. Applying it to the fork stays the owner's step. | ruled | owner, PR #22 thread (session_0136P7Zm45mhVLfiCBV6Jxfr) |
+| R-10 | 5 Dec | This repository keeps AGPL-3.0-or-later: "license stays for this repo as AGPL but is joshua's license". The estate deny list on AGPL does not apply here. | ruled | owner, PR #22 thread (session_0136P7Zm45mhVLfiCBV6Jxfr) |

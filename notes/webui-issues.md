@@ -1,5 +1,9 @@
 # The open MetaManifold-WebUI issues, and what moves from this side
 
+> Update, 2026-12-05: Joshua answered #27 on 17 October and closed it on
+> 7 November. The table row and the draft comment below are kept as history.
+> The current position is in the section "#27 after Joshua's answers".
+
 All five open issues on `JoshuaJewell/MetaManifold-WebUI` (read 2026-10-14) are
 proposals opened by hyperpolymath. None has a comment from the maintainer yet,
 and each one says explicitly that nothing is built upstream until he answers.
@@ -57,6 +61,77 @@ Three of the eight questions have measured answers now:
 
 Not done, on purpose: the sidecar file, the overlay, and any route. Questions
 4 to 8 are his, and the sidecar's shape depends on 3 and 5.
+
+## #27 after Joshua's answers (17 Oct; issue closed 7 Nov)
+
+Update, 2026-12-05. Joshua answered all eight questions on 17 October and
+closed the issue as completed on 7 November. Nothing was built upstream, and
+the fork has no overlay either: the fork's Evidence Mode
+(`src/server/routes/evidence.jl`) is per run and knows nothing about trees.
+His answers, in short:
+
+1. The `tip:`/`split:` ids are a stable contract. Changing them needs a
+   view-doc version bump (`viewDoc.ts`, now `version: 1`) and a migration.
+2. Reference and placement trees sharing ids is not by design; it falls out.
+   Test it.
+3. Attach to the raw `placement.jplace`, and record the mapping to
+   `accumulated.jplace`.
+4. The treefile copy is context only. No overlay is drawn on it.
+5. Use a sidecar. He endorses no route.
+6. What the overlay shows is our call. Placement confidence comes first.
+7. He has no fixtures; synthetic ones are fine.
+8. He has no objection to a view in the fork.
+
+### Design that follows from them
+
+**Sidecar.** One file per placement, at
+`projects/{study}/phylogeny/{id}/evidence/overlay.json`, beside `place/` and
+`accumulate/`. It holds:
+
+- `overlay_version: 1` and `view_doc_version: 1`. The reader refuses a file
+  whose view-doc version differs from the viewer's (answer 1).
+- `source`: the path `place/placement.jplace` and its sha256. Every key is
+  computed over this file's tree (answer 3).
+- `accumulated`: the path `accumulate/accumulated.jplace`, its sha256, and
+  `edge_map` from each split id to its edge number in that file. The two
+  files share a reference tree, so the map is total. It is written, not
+  assumed (answer 3).
+- `split_check`: the result of `split_difference(reference, placement)`. It
+  must be empty, or no layer is written (answer 2).
+- `layers`. The first and only layer is `placement-confidence` (answer 6).
+  Per `split:` id it holds the number of queries placed on the edge, the sum
+  of their like-weight ratios and the largest single ratio. Per `tip:` id it
+  holds the same for the pendant edge.
+
+**Refusals.** The producer refuses, and writes nothing, when:
+
+- the source sha256 no longer matches;
+- `split_check` is not empty;
+- two edges share a split id (the `A#2` collision measured above, id
+  `0000000000000000`). Drawing would otherwise colour two branches with one
+  value.
+
+**Overlay.** A layer in the fork's tree view, read only, drawn on a placement's
+tree and never on the reference treefile (answer 4). Colour is by the sum of
+like-weight ratios, with the count in the inspector.
+
+**Route.** None upstream (answer 5). In the fork, one read-only
+`GET /api/v1/studies/{study}/placements/{id}/overlay` serves the sidecar, or
+404 when none exists. A separate job writes it after the accumulate step. The
+route never computes. It is a fork feature (answer 8), not offered upstream
+as a proposal.
+
+**Tests.** Synthetic fixtures only (answer 7):
+
+- the twenty-one `splitid_kat` trees;
+- a jplace pair rooted differently;
+- an `A#2` collision case, which must be refused;
+- a hash-mismatch case, which must be refused.
+
+**Open, for the owner.** The fork needs the split-id port from
+`julia/src/splitid.jl`. The choice is to vendor it into the fork's `src/`
+(simple, but two copies) or to depend on this repository's Julia package by
+URL pin (one copy, but a cross-repo pin like #23's).
 
 ## Draft comments
 

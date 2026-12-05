@@ -51,17 +51,21 @@ jobs:
         run: bash scripts/check-cubical.sh
 
   rocq:
-    # PROOF-POLICY §2 recheck leg, re-proved by hand. Rocq comes from
-    # Ubuntu's package index at an exact version, not a Guix manifest or
-    # container: a §6 deviation, recorded in PROOF-STATUS.adoc.
+    # PROOF-POLICY §2 recheck leg, re-proved by hand. Runs in a container
+    # pinned by digest, with Rocq at an exact package version. No Guix
+    # manifest yet: a narrowed §6 deviation, recorded in PROOF-STATUS.adoc.
     name: Rocq recheck leg
     runs-on: ubuntu-24.04
+    container: ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
     timeout-minutes: 30
     steps:
       - name: Install Rocq from Ubuntu at an exact version
+        env:
+          DEBIAN_FRONTEND: noninteractive
         run: |
-          sudo apt-get update
-          sudo apt-get install --no-install-recommends -y coq=8.18.0+dfsg-1build2
+          apt-get update
+          apt-get install --no-install-recommends -y ca-certificates git coq=8.18.0+dfsg-1build2
+          coqc --version | grep -F 'version 8.18.0'
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -72,15 +76,23 @@ jobs:
 
   lean:
     # PROOF-POLICY §2 recheck leg, re-proved by hand with core Init only.
-    # The release tarball is checked against a recorded sha256: a §6
-    # deviation, recorded in PROOF-STATUS.adoc.
+    # Runs in the Agda job's digest-pinned container; the release tarball
+    # is checked against a recorded sha256. No Guix manifest yet: a
+    # narrowed §6 deviation, recorded in PROOF-STATUS.adoc.
     name: Lean recheck leg
     runs-on: ubuntu-24.04
+    container: debian:13-slim@sha256:d7e12182ce18b85b93007c1dedf31f2d29e01ccf3182cc4017c709b6259bc132
     timeout-minutes: 30
     env:
       LEAN_VERSION: 4.24.0
       LEAN_SHA256: b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec
     steps:
+      - name: Install base tools
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          apt-get update
+          apt-get install --no-install-recommends -y ca-certificates curl git tar zstd
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
