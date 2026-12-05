@@ -36,7 +36,7 @@ want_githash='797c613eb9b6d4ec95db23e3e00af9ac6657f24b'
 ALLOWED_AXIOMS=()
 
 modules=(ResidualEvidence Counts Bounds CheckerBridge CountsGrid CountsJuliaTable CountsCertificate
-         ExplorerTable Correspondence)
+         ExplorerTable Correspondence TwoSided)
 ret_root="${RET_ROOT:-_build/dependencies/residual-evidence-types}"
 build=_build/lean
 logs=_build/check-logs/lean

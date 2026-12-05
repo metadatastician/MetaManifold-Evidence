@@ -67,10 +67,10 @@ cross-checks below rest on Agda theorems that were observed to hold at these
 revisions. That run is recorded in `PROOF-STATUS.adoc`.
 
 |Correspondence state (§2.2)
-|`COQ-CHECKED`. The statement comparison below was drafted by an LLM agent.
+|*`RECONCILED`*. The statement comparison below was drafted by an LLM agent.
 Under the estate doctrine, equivalence judgements are provisional until
-supervised. So this leg is *`BRIDGE-PENDING`* until the owner reviews this
-comparison. It is not claimed as `RECONCILED`, and no PWG is claimed.
+supervised: the owner signed off this comparison on 2026-12-05, by selector in the coordinating session, after reading all 39 statements side by side (Agda, Rocq, Lean) on a review sheet built from this file at commit `fa2052e`. With the Lean leg also signed off, the theorems are
+at `PWG-2ii` (see `PROOF-STATUS.adoc`).
 |===
 
 == Conventions that apply to every row
@@ -393,6 +393,109 @@ checker's `Evidence`, `InRange`, `FiniteCandidate` and `FiniteCase`,
 `subst`. Where a proof needs those, it uses closed standard-library equations
 (`Nat.add_assoc`, `Nat.add_0_r`, `Nat.add_succ_r`).
 
+== TwoSided.agda (added 2026-12-05)
+
+Source of truth: `agda/src/MetaManifold/Evidence/TwoSided.agda` at commit
+`b535126` (sha256 `94574c1150ec8989d2334a9c059ffa3c739eabe5e0e0999c8d00768e9e6bf156`), unchanged at `b2fe221`. Route: *`re-proved`*
+for every row, by hand, reusing the order lemmas of Counts. Correspondence state
+(§2.2): drafted by an LLM agent, then signed off by the owner on 2026-12-05,
+so *`RECONCILED`*, like the rows above.
+
+Rocq file: `rocq/TwoSided.v`. Run: `scripts/check-rocq.sh`, 2026-12-05, Rocq
+8.18.0. Every row and the five supporting lemmas below are *Closed under the
+global context*; the leg now prints 66 names in `All.v`.
+
+[cols="4,2,4",options="header"]
+|===
+|Agda (TwoSided.agda) |Rocq name |Correspondence
+
+|`noiseless₂ : ∀ y nlo nhi → Fibre₂ y nlo nhi`
+|`noiseless2`
+|Same witness: `world y 0 under`, `refl`, `z≤n`.
+
+|`case₂ : ∀ y nlo nhi → Case observed y (Bounded₂ nlo nhi)`
+|`case2`
+|`inhabited (noiseless₂ y nlo nhi)`.
+
+|`fibre₂⇒interval : ∀ {y nlo nhi} (c : Fibre₂ y nlo nhi) → InInterval₂ y nlo nhi (latent (fst c))`
+|`fibre2_to_interval`
+|`fst` is `proj1_sig` (Rocq) and `.1` (Lean); `InInterval₂` is a conjunction.
+
+|`interval⇒fibre₂ : ∀ {y nlo nhi x} → InInterval₂ y nlo nhi x → Σ (Fibre₂ y nlo nhi) (λ c → latent (fst c) ≡ x)`
+|`interval_to_fibre2`
+|`Σ` is an informative subtype (`sig` in Rocq, `Subtype` in Lean), as for `interval⇒fibre`. Same case split on `≤-total x y` and the same two witnesses.
+
+|`verdict₂ y nlo nhi = decide (nlo < y) y nhi (definition)`
+|`verdict2`
+|`decide` has the same four clauses. Agda's builtin `_<_` is `Nat.ltb` (Rocq) and `Nat.blt` (Lean), as in Counts.
+
+|`entailed₂-sound : ∀ {y nlo nhi} → suc nlo ≤ y → Holds (case₂ y nlo nhi) Present`
+|`entailed2_sound`
+|Exact.
+
+|`refuted₂-sound : ∀ {nlo} → Holds (case₂ zero nlo zero) Absent`
+|`refuted2_sound`
+|Exact. `nlo` stays implicit and free.
+
+|`unresolved-pos-sound : ∀ {k nlo nhi} → suc k ≤ nlo → ¬ Holds (case₂ (suc k) nlo nhi) Present × ¬ Holds (case₂ (suc k) nlo nhi) Absent`
+|`unresolved_pos_sound`
+|Exact. Same two witnesses (`world 0 (suc k) over`, `noiseless₂`).
+
+|`unresolved-zero-sound : ∀ {nlo m} → ¬ Holds (case₂ zero nlo (suc m)) Present × ¬ Holds (case₂ zero nlo (suc m)) Absent`
+|`unresolved_zero_sound`
+|Exact. Same two witnesses (`world 0 0 over`, `world 0 (suc m) under`).
+
+|`verdict₂-sound : ∀ y nlo nhi → Sound₂ y nlo nhi (verdict₂ y nlo nhi)`
+|`verdict2_sound`
+|`Sound₂` has the same three constructors and premises, in `Prop`. In Rocq they are named `is_entailed2`, `is_refuted2`, `is_unresolved2`, because Counts' `is_entailed` … are in scope.
+
+|`never-inconsistent₂ : ∀ y nlo nhi → ¬ (verdict₂ y nlo nhi ≡ inconsistent)`
+|`never_inconsistent2`
+|Exact.
+
+|`symmetric-agrees : ∀ y n → verdict₂ y n n ≡ verdict₁ y n`
+|`symmetric_agrees`
+|Exact. `verdict₁` is Counts' `verdict`. Proof by the same case split (the comparison, then `y`, then `n`).
+
+|`entailed⇒lt : ∀ y nlo nhi → verdict₂ y nlo nhi ≡ entailed → suc nlo ≤ y`
+|`entailed_to_lt`
+|Exact.
+
+|`lt⇒entailed : ∀ y nlo nhi → suc nlo ≤ y → verdict₂ y nlo nhi ≡ entailed`
+|`lt_to_entailed`
+|Exact.
+
+|`refuted⇒zero : ∀ y nlo nhi → verdict₂ y nlo nhi ≡ refuted → (y ≡ zero) × (nhi ≡ zero)`
+|`refuted_to_zero`
+|Exact.
+
+|`zero⇒refuted : ∀ nlo → verdict₂ zero nlo zero ≡ refuted`
+|`zero_to_refuted`
+|Exact.
+
+|`entailed-up : ∀ {y y′ nlo} nhi nhi′ → y ≤ y′ → verdict₂ y nlo nhi ≡ entailed → verdict₂ y′ nlo nhi′ ≡ entailed`
+|`entailed_up`
+|Exact, with the same implicit and explicit arguments. The same `nlo` on both sides, as in Agda.
+
+|`refuted-down : ∀ {y y′ nhi nhi′} nlo nlo′ → y ≤ y′ → nhi ≤ nhi′ → verdict₂ y′ nlo′ nhi′ ≡ refuted → verdict₂ y nlo nhi ≡ refuted`
+|`refuted_down`
+|Exact. The proof rewrites with `y ≡ 0` and `nhi ≡ 0` instead of Agda's local `at-zero`; the statement is the same.
+
+|===
+
+Supporting lemmas. Agda's private `sound-by`, `≤⇒<-true`, `<-zero`,
+`entailed-b` and `refuted-b` are the public `sound_by`, `le_to_ltb_true`,
+`ltb_zero`, `entailed_b` and `refuted_b`, because the gate demands that every
+`Lemma` is listed in `All.v`. The private `no-suc≤` and `le0` are Counts'
+`irrefl` and `le0`; `suc≢zero` is `discriminate` inline.
+
+Expected rejections. `TwoSidedEntailedAtBound.v`, `TwoSidedRefutedWithMissed.v`
+and `TwoSidedZoomInKeepsPresence.v` mirror the Agda files of the same name:
+`entailed2_sound` at `y = nlo = 2` (premise `3 ≤ 2`); `verdict2 0 0 1 = refuted`
+(it is `unresolved`: one read may have been missed); and `entailed_up` applied
+from the outer clade to the inner one (`5` reads to `1`), which does not
+type-check.
+
 == Expected rejections
 
 Five files under `rocq/reject/` mirror the Agda files of the same name in
@@ -443,8 +546,9 @@ that its own `Print Assumptions` parser refuses that theorem.
 
 == Residual assumptions of this leg
 
-. The statement comparison is by reading (C1–C11, tables above). It has not
-been supervised yet, so the state is `BRIDGE-PENDING`, not `RECONCILED`.
+. The statement comparison is by reading (C1–C11, tables above). The owner
+supervised it on 2026-12-05 by reading the statements side by side, not by a
+mechanised bridge: the route stays `re-proved`.
 . `naturals`, `span`, `min`, `grid`, `cells` and `upto` are ported by reading
 only. The other definitions the statements depend on are matched
 mechanically, but only as agreement on the tables the Agda side is proved

@@ -26,27 +26,33 @@ receipt CI keeps.
 
 |Rocq leg
 |`PROVEN`, re-proved; every theorem "Closed under the global context".
-§2.2 state: `COQ-CHECKED`, `BRIDGE-PENDING`.
+§2.2 state: `RECONCILED` (owner sign-off, 2026-12-05).
 
 |Lean leg
 |`PROVEN`, re-proved with core `Init` only; every theorem "does not depend
-on any axioms". §2.2 state: `LEAN-CHECKED`, `BRIDGE-PENDING`.
+on any axioms". §2.2 state: `RECONCILED` (owner sign-off, 2026-12-05).
 
 |Proof Witness Grade
-|`PWG-3` for the 22 theorems of Counts, Bounds, CheckerBridge and
-CountsCertificate. The 17 theorems of TwoSided have an Agda leg only and are
-`ungraded`. Census: 22 of 39 theorems at `PWG-3`; 0 at `PWG-2i`, 0 at
-`PWG-2ii`, 0 at `PWG-1`, 17 `ungraded`. No theorem rests on an axiom in any
-prover.
+|`PWG-2ii` for all 39 theorems: the 22 of Counts, Bounds, CheckerBridge and
+CountsCertificate, and the 17 of TwoSided, whose Rocq and Lean legs were
+re-proved on 2026-12-05. Census: 39 of 39 theorems at `PWG-2ii`; 0 at
+`PWG-3`, 0 at `PWG-2i`, 0 at `PWG-1`, 0 `ungraded`. No theorem rests on an axiom in
+any prover.
 
-|Why not `PWG-2ii`
+|Owner sign-off
 |A leg counts towards a grade only when its §2.2 state is `RECONCILED`. The
 statement comparisons in the two correspondence files were drafted by agents
-and checked by a second agent. Under estate doctrine, a judgement that two
-statements are equivalent is provisional until the owner reviews it. When
-the owner signs off a correspondence file, its leg moves to `RECONCILED` and
-the grade rises to `PWG-2i`, or `PWG-2ii` when both are signed off. Until
-then the Rocq and Lean legs are owed, as §8.4 says.
+and checked by a second agent; under estate doctrine that judgement was
+provisional until the owner reviewed it. On 2026-12-05 the owner read all 39
+statements side by side (Agda, Rocq, Lean), on a review sheet built from the
+correspondence files at commit `fa2052e`, and signed off both legs by
+selector. Both legs are now `RECONCILED`, so the grade is `PWG-2ii`.
+
+|Why not `PWG-1`
+|`PWG-1` also needs a current receipt for every witness, each from a
+digest-pinned image listed in standards
+`3-practice/proof-checker-images.json`. Only Rocq has a listed image. Whether
+the estate builds Agda and Lean images is deferred by the owner (2026-12-05).
 |===
 
 == Theorems
@@ -85,29 +91,32 @@ correspondence files map every name.
 |`julia-agrees` |`grid 12 ≡ expected`: Agda's verdict and bounds equal the 169-row table the Julia code generates |PROVEN |PROVEN |PROVEN
 
 5+|*TwoSided* (`TwoSided.agda`): separate bounds `nlo` (reads wrongly counted) and `nhi` (reads missed)
-|`noiseless₂`, `case₂` |every observation has a candidate world under two bounds |PROVEN |not started |not started
-|`fibre₂⇒interval`, `interval⇒fibre₂` |the candidate latents are exactly the `x` with `y ≤ x + nlo` and `x ≤ y + nhi` |PROVEN |not started |not started
-|`entailed₂-sound` |`nlo < y` entails presence, whatever `nhi` is |PROVEN |not started |not started
-|`refuted₂-sound` |`y = nhi = 0` entails absence, whatever `nlo` is |PROVEN |not started |not started
-|`unresolved-pos-sound`, `unresolved-zero-sound` |otherwise neither presence nor absence holds |PROVEN |not started |not started
-|`verdict₂-sound`, `never-inconsistent₂` |the closed-form verdict is sound for every constructor it returns and is never `inconsistent` |PROVEN |not started |not started
-|`symmetric-agrees` |with `nlo = nhi = n` it is the verdict of `Counts.agda` |PROVEN |not started |not started
-|`entailed⇒lt`, `lt⇒entailed` |entailed exactly when `nlo < y` |PROVEN |not started |not started
-|`refuted⇒zero`, `zero⇒refuted` |refuted exactly when `y = nhi = 0` |PROVEN |not started |not started
-|`entailed-up` |an entailed verdict for a clade is entailed for any clade with at least as many counted reads and the same `nlo` (zooming out keeps presence) |PROVEN |not started |not started
-|`refuted-down` |a refuted verdict for a clade is refuted for any clade with no more counted reads and no larger `nhi` (zooming in keeps absence) |PROVEN |not started |not started
+|`noiseless₂`, `case₂` |every observation has a candidate world under two bounds |PROVEN |PROVEN |PROVEN
+|`fibre₂⇒interval`, `interval⇒fibre₂` |the candidate latents are exactly the `x` with `y ≤ x + nlo` and `x ≤ y + nhi` |PROVEN |PROVEN |PROVEN
+|`entailed₂-sound` |`nlo < y` entails presence, whatever `nhi` is |PROVEN |PROVEN |PROVEN
+|`refuted₂-sound` |`y = nhi = 0` entails absence, whatever `nlo` is |PROVEN |PROVEN |PROVEN
+|`unresolved-pos-sound`, `unresolved-zero-sound` |otherwise neither presence nor absence holds |PROVEN |PROVEN |PROVEN
+|`verdict₂-sound`, `never-inconsistent₂` |the closed-form verdict is sound for every constructor it returns and is never `inconsistent` |PROVEN |PROVEN |PROVEN
+|`symmetric-agrees` |with `nlo = nhi = n` it is the verdict of `Counts.agda` |PROVEN |PROVEN |PROVEN
+|`entailed⇒lt`, `lt⇒entailed` |entailed exactly when `nlo < y` |PROVEN |PROVEN |PROVEN
+|`refuted⇒zero`, `zero⇒refuted` |refuted exactly when `y = nhi = 0` |PROVEN |PROVEN |PROVEN
+|`entailed-up` |an entailed verdict for a clade is entailed for any clade with at least as many counted reads and the same `nlo` (zooming out keeps presence) |PROVEN |PROVEN |PROVEN
+|`refuted-down` |a refuted verdict for a clade is refuted for any clade with no more counted reads and no larger `nhi` (zooming in keeps absence) |PROVEN |PROVEN |PROVEN
 |===
 
-The census counts each named theorem once: 39 names, some rows grouped. The 22
-names above the TwoSided rows are at `PWG-3`. The 17 TwoSided names have no
-Rocq or Lean leg yet, so they are `ungraded`; their Agda leg was checked locally
-with Agda 2.6.3 on 2026-11-17 and a hosted run at the pinned 2.6.4.3 is the
-receipt CI keeps. TwoSided assumes the bounds `nlo` and `nhi`: it does not show
+The census counts each named theorem once: 39 names, some rows grouped. All
+39 are at `PWG-2ii`. The 17 TwoSided names were re-proved in `rocq/TwoSided.v`
+and `lean/TwoSided.lean` on 2026-12-05 (Rocq 8.18.0: every name closed under
+the global context; Lean 4.24.0: every declaration free of axioms), with three
+expected rejections in each leg mirroring `agda/reject/TwoSided*.agda`. Their
+§2.2 state is `RECONCILED`, like the rest (owner sign-off, 2026-12-05). Their Agda leg was checked
+locally with Agda 2.6.3 on 2026-11-17, and a hosted run at the pinned 2.6.4.3
+is the receipt CI keeps. TwoSided assumes the bounds `nlo` and `nhi`: it does not show
 that any placement method meets them.
 
 === Supporting lemmas
 
-The census counts the 22 theorems above. The Agda modules also define
+The census counts the 39 theorems above. The Agda modules also define
 helper lemmas that those proofs use, and they are not graded separately:
 `≤-refl`, `≤-trans`, `≤-total`, `≤-+ʳ`, `+-monoʳ`, `+-cancelʳ`, `+-assoc`,
 `+-zero`, `+-suc`, `+-comm`, `subst`, `≤-diff`, `<-true`, `<-false` in
@@ -160,8 +169,8 @@ were partly by kernel and partly by reading:
 
 Only two stale sentences in the correspondence files were found, and both
 are now corrected. This review is an agent's, so it informs the owner's
-decision and does not replace it. The legs stay `BRIDGE-PENDING` until
-the owner records `RECONCILED`.
+decision and does not replace it. The owner recorded `RECONCILED` for both
+legs on 2026-12-05.
 
 == The finite checker port
 

@@ -63,9 +63,8 @@ toc::[]
   `sorry`, `native_decide`, `implemented_by` or `extern`. No independent
   re-check of the `.olean` files (for example by `lean4checker`) was run.
 | §2.2 correspondence state
-| `LEAN-CHECKED`, with the statement correspondence justified by reading, row by
-  row, below. Not claimed: `RECONCILED` (that needs the Rocq leg and a review of
-  this correspondence by someone other than its author).
+| *`RECONCILED`*. The statement correspondence is justified by reading, row by
+  row, below, and the owner signed off this comparison on 2026-12-05, by selector in the coordinating session, after reading all 39 statements side by side (Agda, Rocq, Lean) on a review sheet built from this file at commit `fa2052e`.
 | Elaborator options
 | `lean/Correspondence.lean` (and its reject control) raise `maxRecDepth` to 2000
   and `maxHeartbeats` to 1000000 for the one `rfl` declaration: the elaborator's
@@ -388,6 +387,108 @@ Each is transcribed clause for clause; differences are listed.
 | `CountsJuliaTable.expected` | `CountsJuliaTable.expected` | Generated, never hand-typed: each Agda line `row Y N V L H ∷` becomes `Row.row Y N Verdict.V L H ::`.
 | residual-evidence-types `ExplorerTable.expected` | `ExplorerTable.expected` | Generated, never hand-typed: each Agda row `row (pos|negsuc K) B V Z C P I (v₁ ∷ … ∷ [])` becomes `Row.row (Int.pos|Int.negsuc K) B View.V Z C Verdict.P IdStatus.«I» [v₁, …]`. The outer list is a Lean list literal `[r₁, …, r₅₄₆]` instead of a `∷` chain: the same `List` value, which Lean elaborates without exceeding its recursion depth.
 |===
+
+== TwoSided.agda (added 2026-12-05)
+
+Source of truth: `agda/src/MetaManifold/Evidence/TwoSided.agda` at commit
+`b535126` (sha256 `94574c1150ec8989d2334a9c059ffa3c739eabe5e0e0999c8d00768e9e6bf156`), unchanged at `b2fe221`. Route: *`re-proved`*
+for every row, by hand, reusing the order lemmas of Counts. Correspondence state
+(§2.2): drafted by an LLM agent, then signed off by the owner on 2026-12-05,
+so *`RECONCILED`*, like the rows above.
+
+Lean file: `lean/TwoSided.lean`, names relative to
+`MetaManifoldEvidence.TwoSided`. Run: `scripts/check-lean.sh`, 2026-12-05,
+Lean 4.24.0 at `797c613e`. All 28 declarations of the module print "does not
+depend on any axioms"; the leg now audits 164 declarations.
+
+[cols="4,2,4",options="header"]
+|===
+|Agda (TwoSided.agda) |Lean name |Correspondence
+
+|`noiseless₂ : ∀ y nlo nhi → Fibre₂ y nlo nhi`
+|`noiseless₂`
+|Same witness: `world y 0 under`, `refl`, `z≤n`.
+
+|`case₂ : ∀ y nlo nhi → Case observed y (Bounded₂ nlo nhi)`
+|`case₂`
+|`inhabited (noiseless₂ y nlo nhi)`.
+
+|`fibre₂⇒interval : ∀ {y nlo nhi} (c : Fibre₂ y nlo nhi) → InInterval₂ y nlo nhi (latent (fst c))`
+|`«fibre₂⇒interval»`
+|`fst` is `proj1_sig` (Rocq) and `.1` (Lean); `InInterval₂` is a conjunction.
+
+|`interval⇒fibre₂ : ∀ {y nlo nhi x} → InInterval₂ y nlo nhi x → Σ (Fibre₂ y nlo nhi) (λ c → latent (fst c) ≡ x)`
+|`«interval⇒fibre₂»`
+|`Σ` is an informative subtype (`sig` in Rocq, `Subtype` in Lean), as for `interval⇒fibre`. Same case split on `≤-total x y` and the same two witnesses.
+
+|`verdict₂ y nlo nhi = decide (nlo < y) y nhi (definition)`
+|`verdict₂`
+|`decide` has the same four clauses. Agda's builtin `_<_` is `Nat.ltb` (Rocq) and `Nat.blt` (Lean), as in Counts.
+
+|`entailed₂-sound : ∀ {y nlo nhi} → suc nlo ≤ y → Holds (case₂ y nlo nhi) Present`
+|`«entailed₂-sound»`
+|Exact.
+
+|`refuted₂-sound : ∀ {nlo} → Holds (case₂ zero nlo zero) Absent`
+|`«refuted₂-sound»`
+|Exact. `nlo` stays implicit and free.
+
+|`unresolved-pos-sound : ∀ {k nlo nhi} → suc k ≤ nlo → ¬ Holds (case₂ (suc k) nlo nhi) Present × ¬ Holds (case₂ (suc k) nlo nhi) Absent`
+|`«unresolved-pos-sound»`
+|Exact. Same two witnesses (`world 0 (suc k) over`, `noiseless₂`).
+
+|`unresolved-zero-sound : ∀ {nlo m} → ¬ Holds (case₂ zero nlo (suc m)) Present × ¬ Holds (case₂ zero nlo (suc m)) Absent`
+|`«unresolved-zero-sound»`
+|Exact. Same two witnesses (`world 0 0 over`, `world 0 (suc m) under`).
+
+|`verdict₂-sound : ∀ y nlo nhi → Sound₂ y nlo nhi (verdict₂ y nlo nhi)`
+|`«verdict₂-sound»`
+|`Sound₂` has the same three constructors and premises, in `Prop`. In Rocq they are named `is_entailed2`, `is_refuted2`, `is_unresolved2`, because Counts' `is_entailed` … are in scope.
+
+|`never-inconsistent₂ : ∀ y nlo nhi → ¬ (verdict₂ y nlo nhi ≡ inconsistent)`
+|`«never-inconsistent₂»`
+|Exact.
+
+|`symmetric-agrees : ∀ y n → verdict₂ y n n ≡ verdict₁ y n`
+|`«symmetric-agrees»`
+|Exact. `verdict₁` is Counts' `verdict`. Proof by the same case split (the comparison, then `y`, then `n`).
+
+|`entailed⇒lt : ∀ y nlo nhi → verdict₂ y nlo nhi ≡ entailed → suc nlo ≤ y`
+|`«entailed⇒lt»`
+|Exact.
+
+|`lt⇒entailed : ∀ y nlo nhi → suc nlo ≤ y → verdict₂ y nlo nhi ≡ entailed`
+|`«lt⇒entailed»`
+|Exact.
+
+|`refuted⇒zero : ∀ y nlo nhi → verdict₂ y nlo nhi ≡ refuted → (y ≡ zero) × (nhi ≡ zero)`
+|`«refuted⇒zero»`
+|Exact.
+
+|`zero⇒refuted : ∀ nlo → verdict₂ zero nlo zero ≡ refuted`
+|`«zero⇒refuted»`
+|Exact.
+
+|`entailed-up : ∀ {y y′ nlo} nhi nhi′ → y ≤ y′ → verdict₂ y nlo nhi ≡ entailed → verdict₂ y′ nlo nhi′ ≡ entailed`
+|`«entailed-up»`
+|Exact, with the same implicit and explicit arguments. The same `nlo` on both sides, as in Agda.
+
+|`refuted-down : ∀ {y y′ nhi nhi′} nlo nlo′ → y ≤ y′ → nhi ≤ nhi′ → verdict₂ y′ nlo′ nhi′ ≡ refuted → verdict₂ y nlo nhi ≡ refuted`
+|`«refuted-down»`
+|Exact. The proof rewrites with `y ≡ 0` and `nhi ≡ 0` instead of Agda's local `at-zero`; the statement is the same.
+
+|===
+
+Supporting lemmas. Agda's private `sound-by`, `≤⇒<-true`, `<-zero`,
+`entailed-b` and `refuted-b` are public theorems of the same names, because a
+private name cannot be printed from `All.lean`. The private `no-suc≤` and `le0`
+are Counts' `irrefl` and `≤0`; `suc≢zero` is `Nat.noConfusion` inline. Lean's
+`Nat.add` recurses on its second argument, so `observed (world 0 (k + 1) over)`
+needs Counts' `zero-+`, where Agda's is definitional.
+
+Expected rejections. `TwoSidedEntailedAtBound`, `TwoSidedRefutedWithMissed` and
+`TwoSidedZoomInKeepsPresence` mirror the Agda files of the same name (see the
+Rocq file for what each shows).
 
 == Expected rejections
 
