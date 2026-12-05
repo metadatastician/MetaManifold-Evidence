@@ -1,6 +1,6 @@
 # Fork ruleset: steps for the owner
 
-Repository: `hyperpolymath/metamanifold-webui`. Draft: `fork-ruleset-draft.json`.
+Repository: `hyperpolymath/metamanifold-webui`. Ruleset: `control/fork-ruleset.json` (ruling R-9).
 
 ## Why
 
@@ -21,7 +21,7 @@ delete the 5 branches that feed Joshua's PRs 68-72 while it is active.
 ## Apply (1 command)
 
 ```bash
-gh api -X POST repos/hyperpolymath/metamanifold-webui/rulesets --input notes/fork-ruleset-draft.json
+gh api -X POST repos/hyperpolymath/metamanifold-webui/rulesets --input control/fork-ruleset.json
 ```
 
 Or in the web interface: Settings, Rules, Rulesets, New ruleset, New branch

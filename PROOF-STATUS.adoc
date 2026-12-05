@@ -257,6 +257,7 @@ and commit `797c613e…`
 The Agda sources and the Rocq/Lean files that restate them carry
 `AGPL-3.0-or-later`, as the repository does. The ports of the
 residual-evidence-types vocabulary, checker and explorer table carry
-`MPL-2.0`, as their source does. The estate's language policy lists AGPL
-on its deny list, but licence changes are the owner's alone, so this
-ledger records the state without changing it.
+`MPL-2.0`, as their source does. AGPL-3.0-or-later is the licence Joshua
+chose for MetaManifold, and the owner ruled on 5 Dec that this repository
+keeps it (`control/rulings.md`, R-10). The estate deny list on AGPL does not
+apply here.

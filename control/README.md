@@ -11,7 +11,9 @@ maintainer's comments with the live branch.
 | `requests.md` | every request from the maintainer, with the evidence that answers it | any session, under the rules in the file |
 | `pre-push-upstream.sh` | a git pre-push gate for the fork branches that feed the maintainer | the owner |
 | `test-pre-push-upstream.sh` | its self-check: `bash control/test-pre-push-upstream.sh` | with the gate |
+| `fork-ruleset.json` | the ruleset for `hyperpolymath/metamanifold-webui` that freezes the 5 branches feeding upstream PRs 68-72, with no bypass. Not applied yet | the owner. Only the owner applies it |
+| `fork-ruleset.md` | why the ruleset exists, how to apply it, and how to lift it for 1 approved push | the owner |
 
 The gate is the weakest form of the control that works. A session can skip a
 local hook. A ruleset on the fork branches cannot be skipped. Only the owner
-can set one.
+can set one: `fork-ruleset.json` is that ruleset (R-9).

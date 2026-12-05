@@ -210,7 +210,9 @@ places to change.
 
 ## Licence
 
-AGPL-3.0-or-later, matching MetaManifold. The generic libraries it depends on
+AGPL-3.0-or-later. This is Joshua's licence for MetaManifold, and the
+owner ruled on 5 Dec that this repository keeps it (`control/rulings.md`,
+R-10). The estate deny list on AGPL does not apply here. The generic libraries it depends on
 (`residual-evidence-types` for the proofs, `ResidualEvidenceTypes.jl` for the
 server) stay MPL-2.0. The Agda and Julia code uses them without copying. The
 Rocq and Lean recheck legs translate the parts of `residual-evidence-types`
