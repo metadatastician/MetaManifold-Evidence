@@ -1,5 +1,24 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
+// Copyright (c) 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
 = Maintainers: MetaManifold-Evidence
 
+MetaManifold-Evidence is maintained by Jonathan D.A. Jewell
+(@metadatastician, j.d.a.jewell@open.ac.uk) as the proof/evidence companion
+to MetaManifold-WebUI.
+
+== Roles
+
+[cols="1,2,2", options="header"]
+|===
 | Role | Handle | Contact
+
 | Maintainer | @metadatastician | j.d.a.jewell@open.ac.uk
+| Security reports | GitHub private vulnerability reporting | see SECURITY.md
+|===
+
+== Maintenance policy
+
+- Changes land as signed, fast-forward pull requests against `main`.
+- The Agda corpus is typechecked by `proofs.yml` on every change; do not
+  commit untypechecked proof sources.
+- Estate policy lives in `metadatastician/standards`.
