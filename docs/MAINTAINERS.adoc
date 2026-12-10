@@ -1,0 +1,5 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+= Maintainers: MetaManifold-Evidence
+
+| Role | Handle | Contact
+| Maintainer | @metadatastician | j.d.a.jewell@open.ac.uk

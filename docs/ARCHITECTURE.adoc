@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+= Architecture: MetaManifold-Evidence
+
+Evidence and proofs companion to MetaManifold-WebUI (Agda proof sources under agda/, a Julia mirror under julia/, notes and docs).
+
+Components: agda/ (proof library, typechecked by proofs.yml), julia/ (generator mirror with its own test/), scripts/, notes/.
+
+Enforcement points: ci.yml plus the estate callers (Proven, Estate Audit,
+Proven lock gate, Security Policy, CodeQL) wired in .github/workflows/.
