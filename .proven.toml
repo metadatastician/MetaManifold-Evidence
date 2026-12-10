@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: MPL-2.0
+# Manifest for the proven umbrella gate (.github/workflows/proven.yml).
+# Schema: proven/manifest/v1. Fail-closed: every category needs a command, a
+# written N/A reason, or an unexpired waiver.
+#
+# This is an evidence/proofs companion repo: Agda proof sources (agda/), a
+# small Julia mirror (julia/), notes and docs. Umbrella 0.1.x provisions
+# neither Agda nor Julia, so those suites are accounted for with reasons and
+# enforced by this repo's own proofs.yml / ci wiring.
+schema = "proven/manifest/v1"
+
+[categories.unit]
+na = "umbrella 0.1.x provisions no Agda/Julia toolchain; julia/test is run by this repo's own workflows and the Agda corpus by proofs.yml"
+
+[categories.smoke]
+na = "no runnable smoke beyond the repo's own script checks in scripts/"
+
+[categories.build]
+na = "proof library: agda-lib typechecks via proofs.yml; no package build of its own"
+
+[categories.p2p]
+na = "evidence corpus, not a service; seams to MetaManifold-WebUI are exercised there, not here"
+
+[languages.ignore.agda]
+reason = "proof sources: checked by proofs.yml under strict flags; umbrella 0.1.x has no Agda toolchain"
+
+[languages.ignore.julia]
+reason = "julia/ mirror is a generator; run by this repo's own workflows, umbrella 0.1.x has no Julia toolchain"
+
+[taxonomy]
+unit = { na = "enforced by the repo's own workflows, not the umbrella" }
+smoke = { na = "no standalone smoke target" }
+build = { na = "Agda lib typecheck via proofs.yml" }
+p2p = { na = "no peer-to-peer seam" }
+e2e = { na = "no end-to-end surface of its own" }
+execution-runtime = { na = "no long-running runtime" }
+reflexive = { planned = "self-referential checks not yet declared" }
+lifecycle = { na = "no installable lifecycle" }
+property = { enforced = "Agda/Julia property suites in agda/src and julia/test" }
+mutation = { planned = "not yet" }
+fuzz = { na = "no parser or network surface" }
+contract = { planned = "evidence claims not yet machine-checked against a contract" }
+regression = { enforced = "proofs.yml re-runs the Agda corpus on every change" }
+chaos = { na = "no deployed service" }
+compatibility = { planned = "Agda/Julia version matrix not yet pinned in a ledger" }
+proof-regression = { enforced = "proofs.yml" }
+type-safe = { enforced = "Agda sources are type-checked proofs; see proofs.yml" }
+drift = { planned = "estate-audit caller now present; code drift not yet gated" }
