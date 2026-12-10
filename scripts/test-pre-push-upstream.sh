@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
-# Self-check for pre-push-upstream.sh. Run: bash control/test-pre-push-upstream.sh
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell
+# Self-check for pre-push-upstream.sh. Run: bash scripts/test-pre-push-upstream.sh
 # It exits non-zero at the first case that does not behave as expected.
 set -eu
-hook="$(cd "$(dirname "$0")" && pwd)/pre-push-upstream.sh"
+hook="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/pre-push-upstream.sh"
 t=$(mktemp -d); trap 'rm -rf "$t"' EXIT; cd "$t"; git init -q
 ssh-keygen -q -t ed25519 -N '' -f k
 G=(-c commit.gpgsign=false -c user.name=T -c gpg.format=ssh -c user.signingkey="$t/k" -c gpg.ssh.program=ssh-keygen)
 commit() { git "${G[@]}" -c user.email="$1" commit -q --allow-empty $2 -m "$3"; }
-run() { echo "refs/heads/x $(git rev-parse HEAD) refs/heads/x $base" | UPSTREAM_ALLOWED_COMMITTERS=ok@x "$hook" 2>/dev/null; }
+run() { echo "refs/heads/x $(git rev-parse HEAD) refs/heads/x $base" | UPSTREAM_ALLOWED_COMMITTERS=ok@x "$hook" origin 2>/dev/null; }
 accept() { if run; then echo "pass: $1"; else echo "FAIL: $1" >&2; exit 1; fi; }
 refuse() { if run; then echo "FAIL: $1" >&2; exit 1; else echo "pass: $1"; fi; }
 fresh() { git reset -q --hard "$base"; }
@@ -30,7 +32,8 @@ fresh; commit ok@x -S "See metadatastician/MetaManifold-Evidence#19"; refuse "sh
 fresh; commit ok@x -S "Follow JoshuaJewell/MetaManifold-WebUI#123"; accept "upstream-qualified reference accepted"
 fresh; commit ok@x -S "Follow NotJoshuaJewell/MetaManifold-WebUI#123"; refuse "look-alike upstream owner refused"
 fresh; commit ok@x "" $'Change\n\ngpgsig placeholder'; refuse "gpgsig in message, unsigned, refused"
-fresh; commit ok@x -S "Clean"; if echo "refs/heads/x $(git rev-parse HEAD) refs/heads/x 1111111111111111111111111111111111111111" | UPSTREAM_ALLOWED_COMMITTERS=ok@x "$hook" 2>/dev/null; then echo "FAIL: unknown remote head" >&2; exit 1; else echo "pass: unknown remote head refused"; fi
+fresh; commit ok@x -S "Clean"; if echo "refs/heads/x $(git rev-parse HEAD) refs/heads/x 0000000000000000000000000000000000000000" | UPSTREAM_ALLOWED_COMMITTERS=ok@x "$hook" origin 2>/dev/null; then echo "pass: clean new branch accepted"; else echo "FAIL: clean new branch rejected" >&2; exit 1; fi
+fresh; commit ok@x -S "Clean"; if echo "refs/heads/x $(git rev-parse HEAD) refs/heads/x 1111111111111111111111111111111111111111" | UPSTREAM_ALLOWED_COMMITTERS=ok@x "$hook" origin 2>/dev/null; then echo "FAIL: unknown remote head" >&2; exit 1; else echo "pass: unknown remote head refused"; fi
 fresh; git checkout -q -b side; commit ok@x -S side; git checkout -q -
 commit ok@x -S main2
 git "${G[@]}" -c user.email=ok@x merge -q -S --no-ff side -m "Join side"; refuse "merge commit refused"

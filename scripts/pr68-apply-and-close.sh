@@ -7,15 +7,16 @@
 #   contents:write  on hyperpolymath/MetaManifold-WebUI (--reword)
 #   pull_requests:write + issues:write on JoshuaJewell/MetaManifold-WebUI (--close)
 #   merge rights on JoshuaJewell/MetaManifold-WebUI:main (--close)
-# For --reword, set PR68_SIGNING_KEY to the path of the HoTT-stuff SSH signing
-# key (R-3). If the fork ruleset is active, disable it for the push.
+# For --reword, set PR68_SIGNING_KEY to the path of the registered SSH signing
+# key for the allowed committer. A fork ruleset may block the push; this script
+# never disables or bypasses repository rules.
 #
 # The companion patch is already on the PR head (85ea5a1, 10 Nov), so there is
-# no patch phase. --reword removes the trailers that R-5 bans, Claude Code
-# lines and fork PR numbers from every PR commit, re-signs each commit as
-# HoTT-stuff, checks that the tree did not change, and force-pushes with a
-# lease. --close posts and merges only when control/pre-push-upstream.sh
-# accepts every PR commit.
+# no patch phase. --reword removes disallowed trailers, Claude Code lines and
+# fork PR numbers from every PR commit, re-signs each commit as HoTT-stuff,
+# checks that the tree did not change, and force-pushes with a lease. --close
+# posts and merges only when scripts/pre-push-upstream.sh accepts every PR
+# commit.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -27,7 +28,7 @@ FORK_BRANCH=fix/66-resumable-ssh-stages
 PR=68
 PINNED_HEAD=cd6439fd7261fef7251023093bf7cbf21d30e96d   # live head, read 5 Dec
 REPLIES_HEAD=222f74b386fb07df197e6ff7a23a03f381d58e7a  # head after --reword; the replies cite it
-GATE=$ROOT/control/pre-push-upstream.sh
+GATE=$ROOT/scripts/pre-push-upstream.sh
 SIGNER=355856132+HoTT-stuff@users.noreply.github.com
 THREADS=(PRRT_kwDORbJW48606d5b PRRT_kwDORbJW48606d5n PRRT_kwDORbJW48606lKn)
 
