@@ -46,3 +46,9 @@ compatibility = { planned = "Agda/Julia version matrix not yet pinned in a ledge
 proof-regression = { enforced = "proofs.yml" }
 type-safe = { enforced = "Agda sources are type-checked proofs; see proofs.yml" }
 drift = { planned = "estate-audit caller now present; code drift not yet gated" }
+
+[languages.ignore.node]
+reason = "no Node.js/npm surface; the estate anchor forbids them and the umbrella's node sweep must not run here"
+
+[languages.ignore.javascript]
+reason = "no frontend in this repo; enforced by language policy estate-wide"
