@@ -16,6 +16,8 @@ workflows:
     '.github/workflows/proven.yml': []
     '.github/workflows/security-policy.yml':
         - 'actions/checkout@v7.0.1'
+    '.github/workflows/track-estate-audit.yml':
+        - 'step-security/harden-runner@v2.22.1'
 dependencies:
     'actions/checkout@v6.0.3':
         ref: 'v6.0.3'
@@ -37,3 +39,8 @@ dependencies:
         commit: 'sha1-2155aa26a21758f2ba119f61bc7e0e1981c106fb'
         owner_id: 6759885
         repo_id: 1275650185
+    'step-security/harden-runner@v2.22.1':
+        ref: 'v2.22.1'
+        commit: 'sha1-ccd8616d44fd3846e67624a50d5aad6d37bf2d25'
+        owner_id: 88700172
+        repo_id: 422287306
