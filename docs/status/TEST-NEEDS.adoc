@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Copyright (c) 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
+= TEST-NEEDS: MetaManifold-Evidence
+
+Evidence/proofs companion to MetaManifold-WebUI. Declarations derived from the
+tree as it exists on `main`; nothing claimed that the repo's workflows do not run.
+
+== Current State
+
+[cols="2,1,4", options="header"]
+|===
+| Category | Count | Details
+
+| *Proof sources (Agda)* | 1 lib + src + reject/ | `agda/` (metamanifold-evidence.agda-lib), typechecked by `proofs.yml`
+| *Julia mirror tests* | 1 dir | `julia/test/`, run by the repo's Julia CI
+| *Unit/shell tests* | scripts | `scripts/` self-checks
+| *Benchmarks* | 0 | none
+| *Fuzz tests* | 0 | no parser/network surface
+|===
+
+== Taxonomy declaration
+
+Mirrored from `.proven.toml [taxonomy]`: property, regression, proof-regression
+and type-safe are *enforced* via proofs.yml and the Julia CI; the rest are N/A
+with reasons or planned.

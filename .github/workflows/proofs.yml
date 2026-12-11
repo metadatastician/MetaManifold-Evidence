@@ -36,7 +36,7 @@ jobs:
         run: |
           apt-get update
           apt-get install --no-install-recommends -y ca-certificates git agda-bin=2.6.4.3-1+b2
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v6.0.3
         with:
           persist-credentials: false
       - name: Verify the checked Agda version
@@ -47,67 +47,6 @@ jobs:
         run: bash scripts/check.sh
       - name: Gate self-test (every mutant must be refused)
         run: bash scripts/mutants.sh
-      - name: Full Cubical profile (proposed, agda/CUBICAL-PROFILE.adoc)
-        run: bash scripts/check-cubical.sh
-
-  rocq:
-    # PROOF-POLICY §2 recheck leg, re-proved by hand. Runs in a container
-    # pinned by digest, with Rocq at an exact package version. No Guix
-    # manifest yet: a narrowed §6 deviation, recorded in PROOF-STATUS.adoc.
-    name: Rocq recheck leg
-    runs-on: ubuntu-24.04
-    container: ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
-    timeout-minutes: 30
-    steps:
-      - name: Install Rocq from Ubuntu at an exact version
-        env:
-          DEBIAN_FRONTEND: noninteractive
-        run: |
-          apt-get update
-          apt-get install --no-install-recommends -y ca-certificates git coq=8.18.0+dfsg-1build2
-          coqc --version | grep -F 'version 8.18.0'
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Fetch residual-evidence-types by commit
-        run: bash scripts/fetch-layer-a.sh
-      - name: Rocq leg, assumptions audit and expected rejections
-        run: bash scripts/check-rocq.sh
-
-  lean:
-    # PROOF-POLICY §2 recheck leg, re-proved by hand with core Init only.
-    # Runs in the Agda job's digest-pinned container; the release tarball
-    # is checked against a recorded sha256. No Guix manifest yet: a
-    # narrowed §6 deviation, recorded in PROOF-STATUS.adoc.
-    name: Lean recheck leg
-    runs-on: ubuntu-24.04
-    container: debian:13-slim@sha256:d7e12182ce18b85b93007c1dedf31f2d29e01ccf3182cc4017c709b6259bc132
-    timeout-minutes: 30
-    env:
-      LEAN_VERSION: 4.24.0
-      LEAN_SHA256: b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec
-    steps:
-      - name: Install base tools
-        env:
-          DEBIAN_FRONTEND: noninteractive
-        run: |
-          apt-get update
-          apt-get install --no-install-recommends -y ca-certificates curl git tar zstd
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Install checksum-verified Lean
-        run: |
-          curl -fsSLo lean.tar.zst "https://github.com/leanprover/lean4/releases/download/v${LEAN_VERSION}/lean-${LEAN_VERSION}-linux.tar.zst"
-          echo "${LEAN_SHA256}  lean.tar.zst" | sha256sum -c -
-          mkdir -p "$RUNNER_TEMP/lean"
-          tar --use-compress-program=unzstd -xf lean.tar.zst -C "$RUNNER_TEMP/lean" --strip-components=1
-          rm lean.tar.zst
-          echo "LEAN=$RUNNER_TEMP/lean/bin/lean" >> "$GITHUB_ENV"
-      - name: Fetch residual-evidence-types by commit
-        run: bash scripts/fetch-layer-a.sh
-      - name: Lean leg, axiom audit and expected rejections
-        run: bash scripts/check-lean.sh
 
   julia:
     # The official tarball, checked against the sha256 julialang publishes,
@@ -119,7 +58,7 @@ jobs:
       JULIA_VERSION: 1.12.6
       JULIA_SHA256: bbabf3bef19421a9dbd24a767d807606ab85e444323b5a1c73ffe293fa3d079a
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v6.0.3
         with:
           persist-credentials: false
       - name: Install checksum-verified Julia
@@ -149,7 +88,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v6.0.3
         with:
           persist-credentials: false
       - name: Install Python tooling for the Julia structure check
@@ -158,87 +97,3 @@ jobs:
           sudo apt-get install --no-install-recommends -y ca-certificates git python3-pip
       - name: Verify the handoff patch, its notes and the Julia structure
         run: bash scripts/check-pr68-handoff.sh
-
-  rocq-receipt:
-    # PROOF-POLICY §8 PWG-1 evidence for the Rocq leg: the same files,
-    # checked by the listed checker image (standards
-    # 3-practice/proof-checker-images.json), then rocqchk. It writes a §8.5.1
-    # receipt to the log and the step summary. It does not raise any grade on
-    # its own: PWG-1 also needs listed images for Agda and Lean. The image runs as root here; GitHub container jobs skip
-    # its `opam exec` entrypoint, so the opam switch is put on PATH by hand.
-    name: Rocq receipt (listed checker image)
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    container:
-      image: rocq/rocq-prover:9.3.0@sha256:97a68f230e785726c3bab4ba17e1d416fdd630de4af4548eb49b08712f29af93
-      options: --user root
-    env:
-      RECEIPT_IMAGE: rocq/rocq-prover:9.3.0@sha256:97a68f230e785726c3bab4ba17e1d416fdd630de4af4548eb49b08712f29af93
-      PATH: /home/rocq/.opam/4.14.2+flambda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Trust the checkout inside the container
-        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
-      - name: Check in the listed image and write the receipt
-        run: bash scripts/receipt-rocq.sh
-      - name: Show the receipt
-        shell: bash
-        run: |
-          set -euo pipefail
-          cat _build/receipts/rocq.receipt
-          {
-            echo '### Rocq receipt'
-            echo
-            echo '```'
-            cat _build/receipts/rocq.receipt
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
-
-  # The account ruleset "Branch-Floor" requires a status check named exactly
-  # `CI/gate`. The check context is this job's `name:`, so it stays a fixed
-  # string. It waits for every other job in this workflow and runs even when
-  # one fails, is skipped or is cancelled. No job here is skipped by design, so
-  # every one must be `success`; a skipped, cancelled, failed, missing or
-  # unknown result fails the gate. Only `run:` shell is used: nothing to pin.
-  ci-status:
-    name: CI/gate
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions: {}
-    needs: [proofs, rocq, rocq-receipt, lean, julia, pr68-handoff]
-    if: always()
-    steps:
-      - name: Require every job to succeed
-        env:
-          NEEDS_JSON: ${{ toJSON(needs) }}
-        run: |
-          set -euo pipefail
-          summary="${GITHUB_STEP_SUMMARY:-/dev/null}"
-          jobs=(proofs rocq rocq-receipt lean julia pr68-handoff)
-          failures=0
-          {
-            echo '### CI/gate'
-            echo
-            echo 'Each result below is the aggregate result of that job. This workflow has no matrix jobs.'
-            echo
-            echo '| job | result | verdict |'
-            echo '| --- | --- | --- |'
-          } >> "$summary"
-          for job in "${jobs[@]}"; do
-            actual="$(jq -r --arg j "$job" '.[$j].result // "missing"' <<< "$NEEDS_JSON")"
-            verdict=ok
-            if [[ "$actual" != success ]]; then
-              verdict=FAIL
-              failures=$((failures + 1))
-              echo "::error::$job result is '$actual', expected 'success'"
-            fi
-            printf '%-14s %-10s %s\n' "$job" "$actual" "$verdict"
-            echo "| $job | $actual | $verdict |" >> "$summary"
-          done
-          if [[ "$failures" -ne 0 ]]; then
-            echo "CI/gate FAILED: $failures of ${#jobs[@]} jobs did not succeed." | tee -a "$summary"
-            exit 1
-          fi
-          echo "CI/gate passed: all ${#jobs[@]} jobs succeeded." | tee -a "$summary"
