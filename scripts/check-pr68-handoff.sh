@@ -24,7 +24,8 @@ check() { printf '  ok: %s\n' "$*"; }
 # repository's REUSE compliance check covers source files; this also covers the
 # prose/patch artifacts in notes/.
 for f in "$PATCH" "$AUDIT" "$DESIGN" notes/pr68-closeout-runbook.md \
-         notes/README.md scripts/check-pr68-handoff.sh scripts/pr68-apply-and-close.sh; do
+         notes/README.md scripts/check-pr68-handoff.sh scripts/pr68-apply-and-close.sh \
+         scripts/pre-push-upstream.sh scripts/test-pre-push-upstream.sh; do
   head -n 40 "$f" | grep -q 'SPDX-License-Identifier: AGPL-3.0-or-later' || \
     fail "$f has no AGPL-3.0-or-later SPDX header in its first forty lines"
 done
@@ -35,9 +36,16 @@ for f in 0004-pr68-ssh-recovery-coverage.patch \
   grep -q "$f" notes/README.md || fail "notes/README.md does not index $f"
 done
 bash -n scripts/pr68-apply-and-close.sh || fail "close-out driver has a shell syntax error"
+bash -n scripts/pre-push-upstream.sh scripts/test-pre-push-upstream.sh || \
+  fail "upstream pre-push scripts have a shell syntax error"
+[[ -x scripts/pre-push-upstream.sh && -f scripts/test-pre-push-upstream.sh ]] || \
+  fail "upstream pre-push guard or self-check is missing"
+grep -Fq 'GATE=$ROOT/scripts/pre-push-upstream.sh' scripts/pr68-apply-and-close.sh || \
+  fail "close-out driver does not use the migrated pre-push gate"
+bash scripts/test-pre-push-upstream.sh || fail "upstream pre-push self-check failed"
 grep -q 'git apply --check' notes/pr68-closeout-runbook.md || \
   fail "runbook lost its apply instructions"
-check "SPDX headers, index and close-out driver syntax"
+check "SPDX headers, index, close-out wiring and pre-push self-check"
 
 # 1. Format and metadata. No malformed headers, no trailing junk commits.
 [[ "$(grep -c '^From ' "$PATCH")" == 1 ]] || fail "expected exactly one format-patch commit"
